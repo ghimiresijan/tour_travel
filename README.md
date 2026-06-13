@@ -29,12 +29,11 @@ If you want, I can now update include paths and routing to use `app/` folders an
 
 Coolify (Nixpacks) deployment — Docker-free, minimal
 
-- This repository is set up to be deployed without Docker. Coolify (Nixpacks) can auto-detect and build the site.
-- Recommended approach: in Coolify create the app and set the start command to run PHP's built-in server and serve the `public/` directory:
+- This repository is set up to be deployed without Docker.
+- A minimal `composer.json` is included so Coolify/Nixpacks detects the project as PHP instead of `staticfile`.
+- In Coolify, keep the generated PHP start command or use this same style if you set it manually:
 
-  Start command (set in Coolify UI):
-
-  php -S 0.0.0.0:$PORT -t public
+  `php -S 0.0.0.0:3030 -t public`
 
 - Add environment variables in Coolify: `DB_HOST`, `DB_PORT` (3306), `DB_NAME`, `DB_USER`, `DB_PASS`, and optionally `APP_ENV=production`.
 - Enable auto-deploy on push so Coolify redeploys each push.
