@@ -27,21 +27,21 @@ Notes
 
 If you want, I can now update include paths and routing to use `app/` folders and a single front controller.
 
-Coolify deployment
+Coolify (Nixpacks) deployment — Docker-free, minimal
 
-Two clean deployment options (no Docker required):
+- This repository is set up to be deployed without Docker. Coolify (Nixpacks) can auto-detect and build the site.
+- Recommended approach: in Coolify create the app and set the start command to run PHP's built-in server and serve the `public/` directory:
 
-- Option A — Use the included `Procfile` (recommended, simplest):
-  - The repo now has a `Procfile` with: `web: php -S 0.0.0.0:$PORT -t public`.
-  - In Coolify select Nixpacks (auto-detect) or the Procfile option — Nixpacks will respect the `Procfile` and start the built-in PHP server.
-  - Add environment variables in Coolify: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, and optionally `APP_ENV`.
-  - Enable auto-deploy on push so Coolify redeploys each push.
+  Start command (set in Coolify UI):
 
-- Option B — Use the `Dockerfile` (already present) if you prefer a container build (not required).
+  php -S 0.0.0.0:$PORT -t public
+
+- Add environment variables in Coolify: `DB_HOST`, `DB_PORT` (3306), `DB_NAME`, `DB_USER`, `DB_PASS`, and optionally `APP_ENV=production`.
+- Enable auto-deploy on push so Coolify redeploys each push.
 
 Notes
 
-- `app/includes/config.php` now reads DB credentials from environment variables (see above env var names). This is safer and works for both Coolify options.
+- `app/includes/config.php` reads DB credentials from environment variables (see above env var names). This is safer and works with Coolify.
 - `public/config.php` forwards to the project-level `config.php` so public files work when the web root is `public/`.
 
 If you want, I can:
