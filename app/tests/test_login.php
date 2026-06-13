@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once __DIR__ . '/../includes/config.php';
 
 $email = 'admin@nepaltravels.com';
 $password = 'admin123';
@@ -23,7 +23,7 @@ if($user) {
         $_SESSION['role'] = $user['role'];
         
         echo "<br><br>Redirecting to dashboard...";
-        header("Refresh: 2; URL=admin_dashboard.php");
+        header("Refresh: 2; URL=/admin_dashboard.php");
     } else {
         echo "<span style='color:red;font-size:20px;'>❌ PASSWORD IS WRONG!</span><br>";
         echo "Need to reset password.";

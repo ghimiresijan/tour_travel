@@ -3,13 +3,7 @@ requireLogin();
 
 $user_id = $_SESSION['user_id'];
 
-$bookings = $pdo->prepare("
-    SELECT b.*, p.name as package_name, p.price 
-    FROM bookings b
-    JOIN packages p ON b.package_id = p.id
-    WHERE b.user_id = ?
-    ORDER BY b.booking_date DESC
-");
+$bookings = $pdo->prepare("\n    SELECT b.*, p.name as package_name, p.price \n    FROM bookings b\n    JOIN packages p ON b.package_id = p.id\n    WHERE b.user_id = ?\n    ORDER BY b.booking_date DESC\n");
 $bookings->execute([$user_id]);
 $my_bookings = $bookings->fetchAll();
 ?>
@@ -28,7 +22,7 @@ $my_bookings = $bookings->fetchAll();
         <div class="logo"><h2>🏔️ NepalTravels</h2></div>
         <ul class="nav-links">
             <li><a href="index.php">Home</a></li>
-            <li><a href="packages.php">Packages</a></li>
+            <li><a href="package.php">Packages</a></li>
             <li><a href="dashboard.php">Dashboard</a></li>
             <li><a href="logout.php" class="btn-logout">Logout</a></li>
         </ul>
@@ -64,7 +58,7 @@ $my_bookings = $bookings->fetchAll();
                         </tr>
                         <?php endforeach; ?>
                     <?php else: ?>
-                        <tr><td colspan="5" style="text-align:center">No bookings yet! <a href="packages.php">Browse Packages</a></td></tr>
+                        <tr><td colspan="5" style="text-align:center">No bookings yet! <a href="package.php">Browse Packages</a></td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>

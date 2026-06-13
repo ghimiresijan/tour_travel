@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once __DIR__ . '/../../config.php';
 requireAdmin();
 
 if($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -9,7 +9,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
     $stmt = $pdo->prepare("UPDATE bookings SET status = ? WHERE id = ?");
     $stmt->execute([$status, $booking_id]);
     
-    header("Location: admin_dashboard.php");
+    header("Location: /admin_dashboard.php");
     exit();
 }
 ?>

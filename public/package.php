@@ -1,4 +1,4 @@
-<?php require_once 'config.php';
+<?php require_once 'config.php'; 
 $packages = $pdo->query("SELECT * FROM packages")->fetchAll();
 ?>
 <!DOCTYPE html>
@@ -13,10 +13,13 @@ $packages = $pdo->query("SELECT * FROM packages")->fetchAll();
 
 <nav class="navbar">
     <div class="container">
-        <div class="logo"><h2>🏔️ NepalTravels</h2></div>
+        <div class="logo">
+            <h2>🏔️ NepalTravels</h2>
+        </div>
         <ul class="nav-links">
             <li><a href="index.php">Home</a></li>
-            <li><a href="packages.php">Packages</a></li>
+            <li><a href="package.php">Packages</a></li>
+            <li><a href="#contact">Contact</a></li>
             <?php if(isLoggedIn()): ?>
                 <li><a href="dashboard.php">Dashboard</a></li>
                 <li><a href="logout.php" class="btn-logout">Logout</a></li>
@@ -37,7 +40,7 @@ $packages = $pdo->query("SELECT * FROM packages")->fetchAll();
                 <div class="package-content">
                     <h3><?php echo $pkg['name']; ?></h3>
                     <div class="package-meta">
-                        <span class="price">$<?php echo $pkg['price']; ?></span>
+                        <span class="price"><?php echo '$'.$pkg['price']; ?></span>
                         <span><?php echo $pkg['days']; ?> Days</span>
                         <span class="difficulty <?php echo strtolower($pkg['difficulty']); ?>"><?php echo $pkg['difficulty']; ?></span>
                     </div>

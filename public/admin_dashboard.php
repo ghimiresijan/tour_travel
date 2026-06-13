@@ -8,13 +8,7 @@ $total_packages = $pdo->query("SELECT COUNT(*) FROM packages")->fetchColumn();
 $total_bookings = $pdo->query("SELECT COUNT(*) FROM bookings")->fetchColumn();
 
 // Get recent bookings
-$recent = $pdo->query("
-    SELECT b.*, u.name as user_name, p.name as package_name 
-    FROM bookings b
-    JOIN users u ON b.user_id = u.id
-    JOIN packages p ON b.package_id = p.id
-    ORDER BY b.booking_date DESC LIMIT 10
-")->fetchAll();
+$recent = $pdo->query("\n    SELECT b.*, u.name as user_name, p.name as package_name \n    FROM bookings b\n    JOIN users u ON b.user_id = u.id\n    JOIN packages p ON b.package_id = p.id\n    ORDER BY b.booking_date DESC LIMIT 10\n")->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -34,7 +28,7 @@ $recent = $pdo->query("
         <ul class="nav-links">
             <li><a href="index.php">Home</a></li>
             <li><a href="admin_dashboard.php">Dashboard</a></li>
-            <li><a href="packages.php">Packages</a></li>
+            <li><a href="package.php">Packages</a></li>
             <li><a href="logout.php" class="btn-logout">Logout</a></li>
         </ul>
     </div>

@@ -7,7 +7,7 @@ $stmt->execute([$package_id]);
 $package = $stmt->fetch();
 
 if(!$package) {
-    header("Location: packages.php");
+    header("Location: package.php");
     exit();
 }
 
@@ -41,7 +41,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
         <div class="logo"><h2>🏔️ NepalTravels</h2></div>
         <ul class="nav-links">
             <li><a href="index.php">Home</a></li>
-            <li><a href="packages.php">Packages</a></li>
+            <li><a href="package.php">Packages</a></li>
             <li><a href="dashboard.php">Dashboard</a></li>
             <li><a href="logout.php">Logout</a></li>
         </ul>
@@ -53,7 +53,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
         <h1>Book Your Adventure</h1>
         <div class="package-summary">
             <h2><?php echo $package['name']; ?></h2>
-            <p class="price">$<?php echo $package['price']; ?> per person</p>
+            <p class="price"><?php echo '$'.$package['price']; ?> per person</p>
             <p><?php echo $package['description']; ?></p>
         </div>
         
@@ -72,7 +72,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
                 </select>
             </div>
             <button type="submit" class="btn-book">Confirm Booking ✓</button>
-            <a href="packages.php" class="btn-cancel">Cancel</a>
+            <a href="package.php" class="btn-cancel">Cancel</a>
         </form>
     </div>
 </div>

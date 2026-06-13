@@ -1,0 +1,10 @@
+vendor
+node_modules
+.git
+.github
+.env
+.env.local
+README.md
+\*.log
+tests/
+app/tests/
