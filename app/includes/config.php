@@ -1,12 +1,12 @@
 <?php
 session_start();
 
-// Read DB credentials from environment variables (works with Coolify / Nixpacks)
-$host = getenv('DB_HOST') ?: 'localhost';
+// Read DB credentials from environment variables
+$host = getenv('DB_HOST') ?: 'pj6cf3akzhroy78pw21ot75u';
 $port = getenv('DB_PORT') ?: 3306;
-$dbname = getenv('DB_NAME') ?: 'nepal_travels';
-$username = getenv('DB_USER') ?: 'root';
-$password = getenv('DB_PASS') ?: '';
+$dbname = getenv('DB_NAME') ?: 'tour_travel';
+$username = getenv('DB_USER') ?: 'sijan';
+$password = getenv('DB_PASS') ?: 'sijan123';
 
 $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
 

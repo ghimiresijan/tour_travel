@@ -35,7 +35,8 @@ Coolify (Nixpacks) deployment — Docker-free, minimal
 
   `php -S 0.0.0.0:3030 -t public`
 
-- Add environment variables in Coolify: `DB_HOST`, `DB_PORT` (3306), `DB_NAME`, `DB_USER`, `DB_PASS`, and optionally `APP_ENV=production`.
+- Add environment variables in Coolify if you want to override the defaults: `DB_HOST`, `DB_PORT` (3306), `DB_NAME=tour_travel`, `DB_USER`, `DB_PASS`, and optionally `APP_ENV=production`.
+- If you do not set them, the app falls back to these defaults: host `pj6cf3akzhroy78pw21ot75u`, port `3306`, database `tour_travel`, user `sijan`, password `sijan123`.
 - Enable auto-deploy on push so Coolify redeploys each push.
 
 Notes
