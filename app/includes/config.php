@@ -2,8 +2,8 @@
 session_start();
 
 // Read DB credentials from environment variables
-$host = getenv('DB_HOST') ?: 'pj6cf3akzhroy78pw21ot75u';
-$port = getenv('DB_PORT') ?: 3306;
+$host = getenv('DB_HOST') ?: '165.22.222.216';
+$port = getenv('DB_PORT') ?: 5432;
 $dbname = getenv('DB_NAME') ?: 'tour_travel';
 $username = getenv('DB_USER') ?: 'sijan';
 $password = getenv('DB_PASS') ?: 'sijan123';
