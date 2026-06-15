@@ -1,14 +1,14 @@
 <?php
-require_once 'config.php';
+require_once '../../config/config.php';
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php?redirect=booking");
+    header("Location: ../auth/login.php?redirect=booking");
     exit();
 }
 
 $package_id = (int)($_GET['package_id'] ?? $_POST['package_id'] ?? 0);
 if (!$package_id) {
-    header("Location: packages.php");
+    header("Location: ../packages.php");
     exit();
 }
 
@@ -17,7 +17,7 @@ $stmt->execute([$package_id]);
 $pkg = $stmt->fetch();
 
 if (!$pkg) {
-    header("Location: packages.php");
+    header("Location: ../packages.php");
     exit();
 }
 
@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book Trek — NepalTravels</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 </head>
 <body>
@@ -57,11 +57,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <nav class="nb nb-light">
     <div class="nb-logo">Nepal<span>Travels</span></div>
     <ul class="nb-links">
-        <li><a href="packages.php">← Back to packages</a></li>
+        <li><a href="../packages.php">← Back to packages</a></li>
     </ul>
     <ul class="nb-links">
-        <li><a href="dashboard.php">My bookings</a></li>
-        <li><a href="logout.php" class="nb-cta">Sign out</a></li>
+        <li><a href="../user/dashboard.php">My bookings</a></li>
+        <li><a href="../auth/logout.php" class="nb-cta">Sign out</a></li>
     </ul>
 </nav>
 
@@ -77,10 +77,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             Your booking for <strong style="color:#1a1a1a;"><?= htmlspecialchars($pkg['name']) ?></strong> is confirmed.<br>
             We'll reach out shortly to finalise the details.
         </p>
-        <a href="dashboard.php" class="btn-confirm" style="display:inline-flex;max-width:220px;margin:0 auto;">
+        <a href="../user/dashboard.php" class="btn-confirm" style="display:inline-flex;max-width:220px;margin:0 auto;">
             <i class="ti ti-layout-dashboard"></i> View my bookings
         </a>
-        <a href="packages.php" class="btn-cancel-link">Browse more treks →</a>
+        <a href="../packages.php" class="btn-cancel-link">Browse more treks →</a>
     </div>
 
     <?php else: ?>
@@ -163,7 +163,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </button>
             </form>
 
-            <a href="packages.php" class="btn-cancel-link">← Back to packages</a>
+            <a href="../packages.php" class="btn-cancel-link">← Back to packages</a>
 
             <div style="margin-top:20px;padding-top:16px;border-top:1px solid #f0ece8;display:flex;gap:16px;justify-content:center;">
                 <span style="font-size:12px;color:#bbb;display:flex;align-items:center;gap:4px;">

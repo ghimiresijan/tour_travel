@@ -1,8 +1,8 @@
 <?php
-require_once 'config.php';
+require_once '../../config/config.php';
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
+    header("Location: ../auth/login.php");
     exit();
 }
 
@@ -30,7 +30,7 @@ $spent     = array_sum(array_column(array_filter($bookings, fn($b) => $b['status
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Dashboard — NepalTravels</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 </head>
 <body>
@@ -39,9 +39,9 @@ $spent     = array_sum(array_column(array_filter($bookings, fn($b) => $b['status
 <nav class="nb nb-light">
     <div class="nb-logo">Nepal<span>Travels</span></div>
     <ul class="nb-links">
-        <li><a href="index.php">Home</a></li>
-        <li><a href="packages.php">Packages</a></li>
-        <li><a href="dashboard.php" style="color:#1a1a1a;font-weight:700;">My Bookings</a></li>
+        <li><a href="../index.php">Home</a></li>
+        <li><a href="../packages.php">Packages</a></li>
+        <li><a href="../user/dashboard.php" style="color:#1a1a1a;font-weight:700;">My Bookings</a></li>
     </ul>
     <ul class="nb-links">
         <li>
@@ -52,7 +52,7 @@ $spent     = array_sum(array_column(array_filter($bookings, fn($b) => $b['status
                 <?= htmlspecialchars($user_name) ?>
             </a>
         </li>
-        <li><a href="logout.php" class="nb-cta"><i class="ti ti-logout" style="font-size:14px;vertical-align:-1px;"></i> Sign out</a></li>
+        <li><a href="../auth/logout.php" class="nb-cta"><i class="ti ti-logout" style="font-size:14px;vertical-align:-1px;"></i> Sign out</a></li>
     </ul>
 </nav>
 
@@ -93,7 +93,7 @@ $spent     = array_sum(array_column(array_filter($bookings, fn($b) => $b['status
         <div class="dashboard-section">
             <div class="dashboard-section-header">
                 <h2>My bookings</h2>
-                <a href="packages.php" class="btn-primary">
+                <a href="../packages.php" class="btn-primary">
                     <i class="ti ti-plus"></i> Book a trek
                 </a>
             </div>
@@ -102,7 +102,7 @@ $spent     = array_sum(array_column(array_filter($bookings, fn($b) => $b['status
             <div class="empty-state">
                 <i class="ti ti-mountain-off"></i>
                 <p>No bookings yet — your next adventure is waiting!</p>
-                <a href="packages.php" class="btn-primary">
+                <a href="../packages.php" class="btn-primary">
                     <i class="ti ti-compass"></i> Explore packages
                 </a>
             </div>

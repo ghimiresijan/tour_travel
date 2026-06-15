@@ -1,9 +1,9 @@
 <?php
-require_once 'config.php';
+require_once '../../config/config.php';
 requireAdmin();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: admin_dashboard.php");
+    header("Location: ../admin/admin_dashboard.php");
     exit();
 }
 
@@ -13,7 +13,7 @@ $allowed    = ['pending', 'confirmed', 'cancelled'];
 
 if (!$booking_id || !in_array($status, $allowed)) {
     $_SESSION['flash_error'] = 'Invalid request.';
-    header("Location: admin_dashboard.php");
+    header("Location: ../admin/admin_dashboard.php");
     exit();
 }
 
@@ -21,5 +21,5 @@ $stmt = $pdo->prepare("UPDATE bookings SET status = ? WHERE id = ?");
 $stmt->execute([$status, $booking_id]);
 
 $_SESSION['flash_success'] = 'Booking #' . $booking_id . ' updated to ' . ucfirst($status) . '.';
-header("Location: admin_dashboard.php");
+header("Location: ../admin/admin_dashboard.php");
 exit();

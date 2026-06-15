@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once '../config/config.php';
 
 $difficulty = $_GET['difficulty'] ?? '';
 $sort       = $_GET['sort'] ?? 'popular';
@@ -20,7 +20,7 @@ $packages = $pdo->query("SELECT * FROM packages $where $order")->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trek Packages — NepalTravels</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 </head>
 <body>
@@ -32,11 +32,11 @@ $packages = $pdo->query("SELECT * FROM packages $where $order")->fetchAll();
         <li><a href="index.php">Home</a></li>
         <li><a href="packages.php" style="color:#1a1a1a;font-weight:700;">Packages</a></li>
         <?php if (isset($_SESSION['user_id'])): ?>
-        <li><a href="dashboard.php">My Bookings</a></li>
-        <li><a href="logout.php" class="nb-cta">Sign out</a></li>
+        <li><a href="user/dashboard.php">My Bookings</a></li>
+        <li><a href="auth/logout.php" class="nb-cta">Sign out</a></li>
         <?php else: ?>
-        <li><a href="login.php">Sign in</a></li>
-        <li><a href="register.php" class="nb-cta">Get started</a></li>
+        <li><a href="auth/login.php">Sign in</a></li>
+        <li><a href="auth/register.php" class="nb-cta">Get started</a></li>
         <?php endif; ?>
     </ul>
 </nav>
@@ -104,11 +104,11 @@ $packages = $pdo->query("SELECT * FROM packages $where $order")->fetchAll();
                 </div>
                 <p class="pkg-desc"><?= htmlspecialchars($pkg['description'] ?? '') ?></p>
                 <?php if (isset($_SESSION['user_id'])): ?>
-                <a href="booking.php?package_id=<?= $pkg['id'] ?>" class="btn-book-pkg">
+                <a href="booking/booking.php?package_id=<?= $pkg['id'] ?>" class="btn-book-pkg">
                     <i class="ti ti-backpack"></i> Book this trek
                 </a>
                 <?php else: ?>
-                <a href="login.php" class="btn-book-pkg">
+                <a href="auth/login.php" class="btn-book-pkg">
                     <i class="ti ti-login"></i> Sign in to book
                 </a>
                 <?php endif; ?>

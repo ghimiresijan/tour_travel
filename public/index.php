@@ -156,8 +156,8 @@ $userName = $loggedIn ? ($_SESSION['username'] ?? $_SESSION['name'] ?? 'User') :
 <!-- WELCOME BANNER - logged in users को लागि -->
 <div class="welcome-banner">
     <i class="fas fa-check-circle"></i> Welcome back, <strong><?php echo htmlspecialchars($userName); ?></strong>!
-    <a href="dashboard.php">Go to Dashboard</a>
-    <a href="logout.php">Logout</a>
+    <a href="user/dashboard.php">Go to Dashboard</a>
+    <a href="auth/logout.php">Logout</a>
 </div>
 <?php endif; ?>
 
@@ -173,10 +173,10 @@ $userName = $loggedIn ? ($_SESSION['username'] ?? $_SESSION['name'] ?? 'User') :
                 <li><a href="#destinations">Destinations</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <?php if ($loggedIn): ?>
-                    <li><a href="dashboard.php" class="dashboard-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
-                    <li><a href="logout.php" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    <li><a href="user/dashboard.php" class="dashboard-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="auth/logout.php" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
                 <?php else: ?>
-                    <li><a href="login.php" class="login-link"><i class="fas fa-sign-in-alt"></i> Login / Register</a></li>
+                    <li><a href="auth/login.php" class="login-link"><i class="fas fa-sign-in-alt"></i> Login / Register</a></li>
                 <?php endif; ?>
             </ul>
         </nav>

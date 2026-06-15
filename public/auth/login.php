@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once '../../config/config.php';
 
 if (isLoggedIn()) {
     header("Location: " . (isAdmin() ? 'admin_dashboard.php' : 'dashboard.php'));
@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In — NepalTravels</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 </head>
 <body>
@@ -131,12 +131,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
 
             <div class="auth-divider"><span>or</span></div>
-            <p class="auth-link">New here? <a href="register.php">Create a free account</a></p>
+            <p class="auth-link">New here? <a href="../auth/register.php">Create a free account</a></p>
         </div>
     </div>
 </div>
 
-<script src="script.js"></script>
+<script src="../assets/js/script.js"></script>
 <script>
 function fillDemo() {
     document.getElementById('email').value    = 'admin@nepaltravels.com';

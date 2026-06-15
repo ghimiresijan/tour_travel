@@ -1,11 +1,28 @@
 <?php
 session_start();
 
-$db_host = 'pj6cf3akzhroy78pw21ot75u';
-$db_port = '3306';
-$db_name = 'default';
-$db_user = 'sijan';
-$db_pass = 'sijan123';
+function loadEnv($path) {
+    if (!file_exists($path)) return;
+    $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        if (strpos(trim($line), '#') === 0) continue;
+        list($name, $value) = explode('=', $line, 2);
+        $name = trim($name);
+        $value = trim($value);
+        if (!array_key_exists($name, $_SERVER) && !array_key_exists($name, $_ENV)) {
+            putenv(sprintf('%s=%s', $name, $value));
+            $_ENV[$name] = $value;
+            $_SERVER[$name] = $value;
+        }
+    }
+}
+loadEnv(__DIR__ . '/../.env');
+
+$db_host = getenv('DB_HOST') ?: 'pj6cf3akzhroy78pw21ot75u';
+$db_port = getenv('DB_PORT') ?: '3306';
+$db_name = getenv('DB_DATABASE') ?: 'default';
+$db_user = getenv('DB_USERNAME') ?: 'sijan';
+$db_pass = getenv('DB_PASSWORD') ?: 'sijan123';
 
 // Check if Coolify injected the DATABASE_URL environment variable
 $env_url = getenv('DATABASE_URL');

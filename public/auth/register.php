@@ -1,8 +1,8 @@
 <?php
-require_once 'config.php';
+require_once '../../config/config.php';
 
 if (isset($_SESSION['user_id'])) {
-    header("Location: dashboard.php");
+    header("Location: ../user/dashboard.php");
     exit();
 }
 
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Account — NepalTravels</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 </head>
 <body>
@@ -105,7 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="nt-alert nt-alert-success">
                 <i class="ti ti-circle-check"></i>
                 <?= htmlspecialchars($success) ?>
-                <a href="login.php" style="margin-left:8px;font-weight:700;color:#065f46;">Sign in →</a>
+                <a href="../auth/login.php" style="margin-left:8px;font-weight:700;color:#065f46;">Sign in →</a>
             </div>
             <?php endif; ?>
 
@@ -168,7 +168,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </form>
 
             <div class="auth-divider"><span>already have an account?</span></div>
-            <p class="auth-link"><a href="login.php">Sign in instead →</a></p>
+            <p class="auth-link"><a href="../auth/login.php">Sign in instead →</a></p>
 
         </div>
     </div>

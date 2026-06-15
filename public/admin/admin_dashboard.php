@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once '../../config/config.php';
 requireAdmin();
 
 $stmt = $pdo->query("SELECT COUNT(*) FROM bookings");
@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['booking_id'], $_POST[
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard — NepalTravels</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 </head>
 <body>
@@ -52,12 +52,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['booking_id'], $_POST[
 <nav class="nb nb-light">
     <div class="nb-logo">Nepal<span>Travels</span> <span style="font-size:11px;font-weight:600;background:#fee2e2;color:#991b1b;border-radius:5px;padding:2px 8px;margin-left:8px;">Admin</span></div>
     <ul class="nb-links">
-        <li><a href="admin_dashboard.php" style="color:#1a1a1a;font-weight:700;">Bookings</a></li>
-        <li><a href="packages.php">Packages</a></li>
-        <li><a href="index.php">View site</a></li>
+        <li><a href="../admin/admin_dashboard.php" style="color:#1a1a1a;font-weight:700;">Bookings</a></li>
+        <li><a href="../packages.php">Packages</a></li>
+        <li><a href="../index.php">View site</a></li>
     </ul>
     <ul class="nb-links">
-        <li><a href="logout.php" class="nb-cta"><i class="ti ti-logout" style="font-size:14px;vertical-align:-1px;"></i> Sign out</a></li>
+        <li><a href="../auth/logout.php" class="nb-cta"><i class="ti ti-logout" style="font-size:14px;vertical-align:-1px;"></i> Sign out</a></li>
     </ul>
 </nav>
 
