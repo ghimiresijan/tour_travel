@@ -1,77 +1,123 @@
-<?php require_once 'config.php'; 
-$packages = $pdo->query("SELECT * FROM packages")->fetchAll();
+<?php
+require_once 'config.php';
+
+$difficulty = $_GET['difficulty'] ?? '';
+$sort       = $_GET['sort'] ?? 'popular';
+
+$where = $difficulty ? "WHERE difficulty = " . $pdo->quote($difficulty) : '';
+$order = match($sort) {
+    'price_asc'  => 'ORDER BY price ASC',
+    'price_desc' => 'ORDER BY price DESC',
+    'duration'   => 'ORDER BY duration_days ASC',
+    default      => 'ORDER BY id ASC',
+};
+
+$packages = $pdo->query("SELECT * FROM packages $where $order")->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Packages - NepalTravels</title>
+    <title>Trek Packages — NepalTravels</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 </head>
 <body>
 
-<nav class="navbar">
-    <div class="container">
-        <div class="logo">
-            <h2>🏔️ NepalTravels</h2>
-        </div>
-        <ul class="nav-links">
-            <li><a href="index.php">Home</a></li>
-            <li><a href="packages.php">Packages</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <?php if(isLoggedIn()): ?>
-                <li><a href="dashboard.php">Dashboard</a></li>
-                <li><a href="logout.php" class="btn-logout">Logout</a></li>
-            <?php else: ?>
-                <li><a href="login.php" class="btn-login">Login</a></li>
-            <?php endif; ?>
-        </ul>
-    </div>
+<!-- Navbar -->
+<nav class="nb nb-light">
+    <div class="nb-logo">Nepal<span>Travels</span></div>
+    <ul class="nb-links">
+        <li><a href="index.php">Home</a></li>
+        <li><a href="packages.php" style="color:#1a1a1a;font-weight:700;">Packages</a></li>
+        <?php if (isset($_SESSION['user_id'])): ?>
+        <li><a href="dashboard.php">My Bookings</a></li>
+        <li><a href="logout.php" class="nb-cta">Sign out</a></li>
+        <?php else: ?>
+        <li><a href="login.php">Sign in</a></li>
+        <li><a href="register.php" class="nb-cta">Get started</a></li>
+        <?php endif; ?>
+    </ul>
 </nav>
 
-<div class="packages-page">
-    <div class="container">
-        <h1 class="section-title">Our Tour Packages</h1>
-        <div class="packages-grid">
-            <?php foreach($packages as $pkg): ?>
-            <div class="package-card">
-                <div class="package-image" style="background:#ddd; height:200px;"></div>
-                <div class="package-content">
-                    <h3><?php echo $pkg['name']; ?></h3>
-                    <div class="package-meta">
-                        <span class="price">$<?php echo $pkg['price']; ?></span>
-                        <span><?php echo $pkg['days']; ?> Days</span>
-                        <span class="difficulty <?php echo strtolower($pkg['difficulty']); ?>"><?php echo $pkg['difficulty']; ?></span>
-                    </div>
-                    <p><?php echo $pkg['description']; ?></p>
-                    <a href="booking.php?package_id=<?php echo $pkg['id']; ?>" class="btn-book-now">Book Now →</a>
-                </div>
-            </div>
-            <?php endforeach; ?>
+<div class="packages-page-wrap">
+    <div class="packages-page-head">
+        <div class="tag-line">Our packages</div>
+        <h1>Find your perfect trek</h1>
+        <p>From beginner-friendly valley walks to demanding Himalayan expeditions.</p>
+
+        <!-- Filters -->
+        <form method="GET" style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
+            <select name="difficulty" class="status-select" style="padding:9px 14px;font-size:13px;border-radius:8px;">
+                <option value="">All difficulties</option>
+                <option value="easy"     <?= $difficulty==='easy'     ?'selected':'' ?>>Easy</option>
+                <option value="moderate" <?= $difficulty==='moderate' ?'selected':'' ?>>Moderate</option>
+                <option value="hard"     <?= $difficulty==='hard'     ?'selected':'' ?>>Hard</option>
+            </select>
+            <select name="sort" class="status-select" style="padding:9px 14px;font-size:13px;border-radius:8px;">
+                <option value="popular"    <?= $sort==='popular'    ?'selected':'' ?>>Most popular</option>
+                <option value="price_asc"  <?= $sort==='price_asc'  ?'selected':'' ?>>Price: Low to high</option>
+                <option value="price_desc" <?= $sort==='price_desc' ?'selected':'' ?>>Price: High to low</option>
+                <option value="duration"   <?= $sort==='duration'   ?'selected':'' ?>>Shortest first</option>
+            </select>
+            <button type="submit" style="background:#1a1a1a;color:#fff;border:none;border-radius:8px;padding:9px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">
+                <i class="ti ti-filter" style="font-size:14px;vertical-align:-1px;margin-right:4px;"></i>Filter
+            </button>
+            <?php if ($difficulty || $sort !== 'popular'): ?>
+            <a href="packages.php" style="display:flex;align-items:center;gap:4px;font-size:13px;color:#aaa;padding:9px 0;">
+                <i class="ti ti-x" style="font-size:14px;"></i> Clear
+            </a>
+            <?php endif; ?>
+        </form>
+    </div>
+
+    <?php if (empty($packages)): ?>
+    <div class="packages-page-head">
+        <div class="empty-state">
+            <i class="ti ti-mountain-off"></i>
+            <p>No packages match your filters.</p>
+            <a href="packages.php" class="btn-primary">Show all packages</a>
         </div>
     </div>
+    <?php else: ?>
+    <div class="packages-page-grid">
+        <?php foreach ($packages as $pkg): ?>
+        <div class="pkg-card">
+            <div class="pkg-img" style="background-image:url('<?= htmlspecialchars($pkg['image_url'] ?? 'https://images.unsplash.com/photo-1533130061792-64b345e4a833?w=600&auto=format&fit=crop&q=70') ?>');">
+                <span class="pkg-diff <?= $pkg['difficulty'] ?>"><?= ucfirst($pkg['difficulty']) ?></span>
+            </div>
+            <div class="pkg-body">
+                <h3><?= htmlspecialchars($pkg['name']) ?></h3>
+                <div class="pkg-meta">
+                    <span class="pkg-price">$<?= number_format($pkg['price']) ?></span>
+                    <span class="pkg-days">
+                        <i class="ti ti-calendar"></i>
+                        <?= $pkg['duration_days'] ?> days
+                    </span>
+                    <?php if (!empty($pkg['max_altitude'])): ?>
+                    <span class="pkg-days">
+                        <i class="ti ti-mountain"></i>
+                        <?= number_format($pkg['max_altitude']) ?>m
+                    </span>
+                    <?php endif; ?>
+                </div>
+                <p class="pkg-desc"><?= htmlspecialchars($pkg['description'] ?? '') ?></p>
+                <?php if (isset($_SESSION['user_id'])): ?>
+                <a href="booking.php?package_id=<?= $pkg['id'] ?>" class="btn-book-pkg">
+                    <i class="ti ti-backpack"></i> Book this trek
+                </a>
+                <?php else: ?>
+                <a href="login.php" class="btn-book-pkg">
+                    <i class="ti ti-login"></i> Sign in to book
+                </a>
+                <?php endif; ?>
+            </div>
+        </div>
+        <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
 </div>
 
-<footer id="contact">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-col">
-                <h3>🏔️ NepalTravels</h3>
-                <p>Your trusted partner for exploring Nepal.</p>
-            </div>
-            <div class="footer-col">
-                <h3>Contact</h3>
-                <p>📞 +977 9851234567</p>
-                <p>✉️ info@nepaltravels.com</p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 NepalTravels. All Rights Reserved.</p>
-        </div>
-    </div>
-</footer>
-
-<script src="script.js"></script>
 </body>
 </html>
