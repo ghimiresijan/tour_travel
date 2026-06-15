@@ -3,7 +3,7 @@ session_start();
 
 $db_host = 'pj6cf3akzhroy78pw21ot75u';
 $db_port = '3306';
-$db_name = 'nepaltravels';
+$db_name = 'default';
 $db_user = 'sijan';
 $db_pass = 'sijan123';
 

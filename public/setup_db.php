@@ -3,7 +3,7 @@ $host = 'pj6cf3akzhroy78pw21ot75u';
 $port = '3306';
 $user = 'sijan';
 $pass = 'sijan123';
-$dbname = 'nepaltravels';
+$dbname = 'default';
 
 // Check if Coolify injected the DATABASE_URL environment variable
 $env_url = getenv('DATABASE_URL');
@@ -14,22 +14,17 @@ if ($env_url) {
         $port = $parsed['port'] ?? $port;
         $user = $parsed['user'] ?? $user;
         $pass = $parsed['pass'] ?? $pass;
+        $path = trim($parsed['path'] ?? '', '/');
+        if (!empty($path)) $dbname = $path;
     }
 }
 
 try {
-    // Connect without DB name to create it first
-    $pdo = new PDO("mysql:host=$host;port=$port;charset=utf8mb4", $user, $pass);
+    // Connect directly to the database provided by Coolify
+    $pdo = new PDO("mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4", $user, $pass);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    echo "Connected to MySQL server successfully.<br>";
-
-    // Create database
-    $pdo->exec("CREATE DATABASE IF NOT EXISTS `$dbname` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-    echo "Database `$dbname` created or already exists.<br>";
-
-    // Use the database
-    $pdo->exec("USE `$dbname`");
+    echo "Connected to MySQL database `$dbname` successfully.<br>";
 
     // Create users table
     $pdo->exec("CREATE TABLE IF NOT EXISTS users (
