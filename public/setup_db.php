@@ -1,9 +1,21 @@
 <?php
-$host = '165.22.222.216';
-$port = '5432';
+$host = 'pj6cf3akzhroy78pw21ot75u';
+$port = '3306';
 $user = 'sijan';
 $pass = 'sijan123';
 $dbname = 'nepaltravels';
+
+// Check if Coolify injected the DATABASE_URL environment variable
+$env_url = getenv('DATABASE_URL');
+if ($env_url) {
+    $parsed = parse_url($env_url);
+    if ($parsed) {
+        $host = $parsed['host'] ?? $host;
+        $port = $parsed['port'] ?? $port;
+        $user = $parsed['user'] ?? $user;
+        $pass = $parsed['pass'] ?? $pass;
+    }
+}
 
 try {
     // Connect without DB name to create it first

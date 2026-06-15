@@ -1,11 +1,29 @@
 <?php
 session_start();
 
-define('DB_HOST', '165.22.222.216');
-define('DB_PORT', '5432');
-define('DB_NAME', 'nepaltravels');
-define('DB_USER', 'sijan');
-define('DB_PASS', 'sijan123');
+$db_host = 'pj6cf3akzhroy78pw21ot75u';
+$db_port = '3306';
+$db_name = 'nepaltravels';
+$db_user = 'sijan';
+$db_pass = 'sijan123';
+
+// Check if Coolify injected the DATABASE_URL environment variable
+$env_url = getenv('DATABASE_URL');
+if ($env_url) {
+    $parsed = parse_url($env_url);
+    if ($parsed) {
+        $db_host = $parsed['host'] ?? $db_host;
+        $db_port = $parsed['port'] ?? $db_port;
+        $db_user = $parsed['user'] ?? $db_user;
+        $db_pass = $parsed['pass'] ?? $db_pass;
+    }
+}
+
+define('DB_HOST', $db_host);
+define('DB_PORT', $db_port);
+define('DB_NAME', $db_name);
+define('DB_USER', $db_user);
+define('DB_PASS', $db_pass);
 
 try {
     $pdo = new PDO(
