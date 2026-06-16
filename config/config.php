@@ -59,15 +59,19 @@ try {
 
 function requireLogin() {
     if (!isset($_SESSION['user_id'])) {
-        header("Location: login.php");
+        header("Location: ../auth/login.php");
         exit();
     }
 }
 
 function requireAdmin() {
-    if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
-        header("Location: login.php");
+    if (!isset($_SESSION['user_id'])) {
+        header("Location: ../auth/login.php");
         exit();
+    }
+    if ($_SESSION['role'] !== 'admin') {
+        http_response_code(403);
+        die("<!DOCTYPE html><html><head><title>Access Denied</title><style>body{font-family:sans-serif;text-align:center;padding:50px;}</style></head><body><h1>403 Access Denied</h1><p>You do not have permission to access the admin page.</p><a href='../index.php'>Return to Home</a></body></html>");
     }
 }
 

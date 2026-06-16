@@ -2,7 +2,7 @@
 require_once '../../config/config.php';
 
 if (isLoggedIn()) {
-    header("Location: " . (isAdmin() ? 'admin_dashboard.php' : 'dashboard.php'));
+    header("Location: " . (isAdmin() ? '../admin/admin_dashboard.php' : '../user/dashboard.php'));
     exit();
 }
 
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['role']      = $user['role'];
             session_regenerate_id(true);
 
-            header("Location: " . ($user['role'] === 'admin' ? 'admin_dashboard.php' : 'dashboard.php'));
+            header("Location: " . ($user['role'] === 'admin' ? '../admin/admin_dashboard.php' : '../user/dashboard.php'));
             exit();
         } else {
             $error = 'Hmm, those credentials don\'t match. Try the demo button?';
