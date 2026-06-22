@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../config/config.php';
 requireAdmin();
 
 if (isset($_GET['delete'])) {
@@ -100,3 +100,4 @@ $packages = $pdo->query("SELECT * FROM packages ORDER BY id DESC")->fetchAll();
 </div>
 </body>
 </html>
+

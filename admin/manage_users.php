@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../config/config.php';
 requireAdmin();
 
 if (isset($_GET['delete'])) {
@@ -105,3 +105,4 @@ $users = $pdo->query("SELECT *, (SELECT COUNT(*) FROM bookings WHERE user_id = u
 </div>
 </body>
 </html>
+

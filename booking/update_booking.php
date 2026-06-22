@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../config/config.php';
 requireAdmin();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -23,3 +23,4 @@ $stmt->execute([$status, $booking_id]);
 $_SESSION['flash_success'] = 'Booking #' . $booking_id . ' updated to ' . ucfirst($status) . '.';
 header("Location: ../admin/admin_dashboard.php");
 exit();
+

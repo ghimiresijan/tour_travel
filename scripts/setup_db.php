@@ -135,8 +135,8 @@ try {
 
     out("<br>✅ Setup complete!<br>");
     if (php_sapi_name() !== 'cli') {
-        echo "<a href='../public/index.php' style='font-family:sans-serif'>Homepage</a> &nbsp;|&nbsp;
-              <a href='../public/admin/admin_dashboard.php' style='font-family:sans-serif'>Admin Dashboard</a>";
+        echo "<a href='../index.php' style='font-family:sans-serif'>Homepage</a> &nbsp;|&nbsp;
+              <a href='../admin/admin_dashboard.php' style='font-family:sans-serif'>Admin Dashboard</a>";
     }
 
 } catch (PDOException $e) {
@@ -146,4 +146,5 @@ try {
         die("<b style='color:red'>Setup failed:</b> " . $e->getMessage());
     }
 }
+
 

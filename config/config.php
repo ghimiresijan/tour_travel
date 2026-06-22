@@ -86,3 +86,4 @@ function isAdmin(): bool {
 function sanitize(string $str): string {
     return htmlspecialchars(trim($str), ENT_QUOTES, 'UTF-8');
 }
+

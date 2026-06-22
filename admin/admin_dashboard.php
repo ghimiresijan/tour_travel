@@ -1,8 +1,8 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../config/config.php';
 requireAdmin();
 
-// ── Statistics ────────────────────────────────────────────────
+// Statistics
 $total_bookings  = $pdo->query("SELECT COUNT(*) FROM bookings")->fetchColumn();
 $pending         = $pdo->query("SELECT COUNT(*) FROM bookings WHERE status='pending'")->fetchColumn();
 $confirmed       = $pdo->query("SELECT COUNT(*) FROM bookings WHERE status='confirmed'")->fetchColumn();
@@ -11,12 +11,12 @@ $total_customers = $pdo->query("SELECT COUNT(*) FROM users WHERE role='user'")->
 $total_revenue   = $pdo->query("SELECT COALESCE(SUM(total_price),0) FROM bookings WHERE payment_status='paid'")->fetchColumn();
 $pending_revenue = $pdo->query("SELECT COALESCE(SUM(total_price),0) FROM bookings WHERE status='confirmed' AND payment_status='pending'")->fetchColumn();
 
-// ── Today's Snapshot ──────────────────────────────────────────
+// Today's Snapshot
 $today_bookings = $pdo->query("SELECT COUNT(*) FROM bookings WHERE DATE(created_at)=CURDATE()")->fetchColumn();
 $today_revenue  = $pdo->query("SELECT COALESCE(SUM(total_price),0) FROM bookings WHERE DATE(created_at)=CURDATE() AND payment_status='paid'")->fetchColumn();
 $new_users_today = $pdo->query("SELECT COUNT(*) FROM users WHERE DATE(created_at)=CURDATE() AND role='user'")->fetchColumn();
 
-// ── Recent Bookings (last 10) ─────────────────────────────────
+// Recent Bookings (last 10)
 $recent_bookings = $pdo->query("
     SELECT b.*, u.name AS user_name, u.email, p.name AS package_name
     FROM bookings b
@@ -25,13 +25,13 @@ $recent_bookings = $pdo->query("
     ORDER BY b.created_at DESC LIMIT 10
 ")->fetchAll();
 
-// ── Recent Users (last 6) ─────────────────────────────────────
+// Recent Users (last 6)
 $recent_users = $pdo->query("
     SELECT *, (SELECT COUNT(*) FROM bookings WHERE user_id=users.id) AS bookings
     FROM users WHERE role='user' ORDER BY created_at DESC LIMIT 6
 ")->fetchAll();
 
-// ── Monthly Bookings (last 6 months) ─────────────────────────
+// Monthly Bookings (last 6 months)
 $monthly = $pdo->query("
     SELECT DATE_FORMAT(created_at,'%b %Y') AS month,
            MONTH(created_at) AS m, YEAR(created_at) AS y,
@@ -42,7 +42,7 @@ $monthly = $pdo->query("
     GROUP BY y, m ORDER BY y ASC, m ASC
 ")->fetchAll();
 
-// ── Top Packages ──────────────────────────────────────────────
+// Top Packages
 $top_packages = $pdo->query("
     SELECT p.name, COUNT(b.id) AS cnt,
            COALESCE(SUM(CASE WHEN b.payment_status='paid' THEN b.total_price ELSE 0 END),0) AS revenue
@@ -52,7 +52,7 @@ $top_packages = $pdo->query("
 ")->fetchAll();
 $max_pkg_cnt = !empty($top_packages) ? max(array_column($top_packages, 'cnt')) : 1;
 
-// ── Flash messages ────────────────────────────────────────────
+// Flash messages
 $flash_success = $_SESSION['flash_success'] ?? '';
 $flash_error   = $_SESSION['flash_error']   ?? '';
 unset($_SESSION['flash_success'], $_SESSION['flash_error']);
@@ -621,7 +621,7 @@ new Chart(document.getElementById('revenueChart'), {
     }
 });
 
-// ── Live Clock ──────────────────────────────────────────────
+// Live Clock
 function updateClock() {
     const now = new Date();
     const h = String(now.getHours()).padStart(2,'0');
@@ -633,7 +633,7 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
-// ── Animated Stat Counters ────────────────────────────────
+// Animated Stat Counters
 function animateCounters() {
     const counters = document.querySelectorAll('.stat-number, .today-chip-val');
     counters.forEach(counter => {
@@ -680,3 +680,4 @@ setTimeout(() => {
 </script>
 </body>
 </html>
+

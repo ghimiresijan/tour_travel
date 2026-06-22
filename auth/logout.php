@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../config/config.php';
 
 $_SESSION = [];
 
@@ -14,3 +14,4 @@ if (ini_get("session.use_cookies")) {
 session_destroy();
 header("Location: ../auth/login.php");
 exit();
+

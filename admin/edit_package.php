@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../config/config.php';
 requireAdmin();
 
 $id = (int)($_GET['id'] ?? 0);
@@ -17,14 +17,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name         = trim($_POST['name'] ?? '');
     $description  = trim($_POST['description'] ?? '');
     $price        = (float)($_POST['price'] ?? 0);
-    $duration     = (int)($_POST['duration_days'] ?? 0);
+    $duration_days = (int)($_POST['duration_days'] ?? 0);
     $difficulty   = $_POST['difficulty'] ?? '';
     $max_altitude = $_POST['max_altitude'] ? (int)$_POST['max_altitude'] : null;
     $image_url    = trim($_POST['image_url'] ?? '');
 
     $allowed_diff = ['easy', 'moderate', 'hard'];
 
-    if (!$name || !$price || !$duration || !in_array($difficulty, $allowed_diff)) {
+    if (!$name || !$price || !$duration_days || !in_array($difficulty, $allowed_diff)) {
         $error = 'Please fill in all required fields correctly.';
     } else {
         $stmt = $pdo->prepare("
@@ -32,9 +32,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             SET name=?, description=?, price=?, duration_days=?, difficulty=?, max_altitude=?, image_url=?
             WHERE id=?
         ");
-        $stmt->execute([$name, $description, $price, $duration, $difficulty, $max_altitude, $image_url, $id]);
+        $stmt->execute([$name, $description, $price, $duration_days, $difficulty, $max_altitude, $image_url, $id]);
         $success = 'Package updated successfully!';
-        $pkg = array_merge($pkg, compact('name','description','price','duration','difficulty','max_altitude','image_url'));
+        $pkg = array_merge($pkg, compact('name','description','price','duration_days','difficulty','max_altitude','image_url'));
     }
 }
 ?>
@@ -132,3 +132,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </div>
 </body>
 </html>
+

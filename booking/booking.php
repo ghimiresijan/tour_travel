@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../config/config.php';
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../auth/login.php?redirect=booking");
@@ -8,7 +8,7 @@ if (!isset($_SESSION['user_id'])) {
 
 $package_id = (int)($_GET['package_id'] ?? $_POST['package_id'] ?? 0);
 if (!$package_id) {
-    header("Location: ../packages.php");
+    header("Location: ../packages/trek_list.php");
     exit();
 }
 
@@ -17,7 +17,7 @@ $stmt->execute([$package_id]);
 $pkg = $stmt->fetch();
 
 if (!$pkg) {
-    header("Location: ../packages.php");
+    header("Location: ../packages/trek_list.php");
     exit();
 }
 
@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <nav class="nb nb-light">
     <div class="nb-logo">Nepal<span>Travels</span></div>
     <ul class="nb-links">
-        <li><a href="../packages.php">← Back to packages</a></li>
+        <li><a href="../packages/trek_list.php">← Back to packages</a></li>
     </ul>
     <ul class="nb-links">
         <li><a href="../user/dashboard.php">My bookings</a></li>
@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <a href="../user/dashboard.php" class="btn-confirm" style="display:inline-flex;max-width:220px;margin:0 auto;">
             <i class="ti ti-layout-dashboard"></i> View my bookings
         </a>
-        <a href="../packages.php" class="btn-cancel-link">Browse more treks →</a>
+        <a href="../packages/trek_list.php" class="btn-cancel-link">Browse more treks →</a>
     </div>
 
     <?php else: ?>
@@ -163,7 +163,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </button>
             </form>
 
-            <a href="../packages.php" class="btn-cancel-link">← Back to packages</a>
+            <a href="../packages/trek_list.php" class="btn-cancel-link">← Back to packages</a>
 
             <div style="margin-top:20px;padding-top:16px;border-top:1px solid #f0ece8;display:flex;gap:16px;justify-content:center;">
                 <span style="font-size:12px;color:#bbb;display:flex;align-items:center;gap:4px;">
@@ -193,3 +193,4 @@ function selectTravelers(n) {
 </script>
 </body>
 </html>
+

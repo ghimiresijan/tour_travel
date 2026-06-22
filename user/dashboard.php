@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../config/config.php';
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../auth/login.php");
@@ -10,7 +10,7 @@ $user_id   = $_SESSION['user_id'];
 $user_name = $_SESSION['user_name'];
 $first_name = explode(' ', $user_name)[0];
 
-// ── User's bookings ──────────────────────────────────────────
+// User's bookings
 $stmt = $pdo->prepare("
     SELECT b.*, p.name AS package_name, p.duration_days, p.price AS pkg_price,
            p.difficulty, p.image_url, p.location,
@@ -30,7 +30,7 @@ $total_spent    = array_sum(array_column(
     array_filter($bookings, fn($b) => $b['payment_status'] === 'paid'), 'total_price'
 ));
 
-// ── NEW: Extra stat computations ─────────────────────────────
+// NEW: Extra stat computations
 $confirmed_bookings = array_filter($bookings, fn($b) => $b['status'] === 'confirmed');
 $days_adventured    = array_sum(array_column($confirmed_bookings, 'duration_days'));
 $avg_trip_cost      = $confirmed > 0 ? ($total_spent / max($confirmed, 1)) : 0;
@@ -40,13 +40,13 @@ $locations_visited = count(array_unique(array_filter(
     array_column(array_values($confirmed_bookings), 'location')
 )));
 
-// ── Travel Tier ───────────────────────────────────────────────
+// Travel Tier
 if ($confirmed >= 10)       { $tier = 'Legend';      $tier_icon = '🏆'; $tier_color = '#f59e0b'; $tier_next = null;  $tier_progress = 100; }
 elseif ($confirmed >= 5)    { $tier = 'Adventurer';  $tier_icon = '⛰️'; $tier_color = '#6366f1'; $tier_next = 10;   $tier_progress = round(($confirmed / 10) * 100); }
 elseif ($confirmed >= 1)    { $tier = 'Explorer';    $tier_icon = '🧭'; $tier_color = '#10b981'; $tier_next = 5;    $tier_progress = round(($confirmed / 5) * 100); }
 else                        { $tier = 'Newcomer';    $tier_icon = '🌱'; $tier_color = '#3b82f6'; $tier_next = 1;    $tier_progress = 0; }
 
-// ── Upcoming trip (next future, non-cancelled) ────────────────
+// Upcoming trip (next future, non-cancelled)
 $us = $pdo->prepare("
     SELECT b.*, p.name AS package_name, p.image_url, p.location, p.duration_days,
            COALESCE(b.payment_status,'pending') AS payment_status
@@ -58,10 +58,10 @@ $us = $pdo->prepare("
 $us->execute([$user_id]);
 $upcoming = $us->fetch();
 
-// ── Recommended packages ──────────────────────────────────────
+// Recommended packages
 $packages = $pdo->query("SELECT * FROM packages ORDER BY created_at DESC LIMIT 6")->fetchAll();
 
-// ── Notifications (recent activity) ──────────────────────────
+// Notifications (recent activity)
 $ns = $pdo->prepare("
     SELECT b.id, b.status, b.payment_status, b.created_at, b.travel_date, p.name AS package_name
     FROM bookings b JOIN packages p ON b.package_id = p.id
@@ -763,7 +763,7 @@ img { display: block; max-width: 100%; }
     <div class="nav-logo">Nepal<span>Travels</span></div>
     <ul class="nav-links">
         <li><a href="../index.php">Home</a></li>
-        <li><a href="../packages.php">Packages</a></li>
+        <li><a href="../packages/trek_list.php">Packages</a></li>
         <li><a href="dashboard.php" class="active">My Dashboard</a></li>
     </ul>
     <div class="nav-right">
@@ -812,10 +812,10 @@ img { display: block; max-width: 100%; }
                 <?php endif; ?>
             </p>
             <div class="hero-btns">
-                <a href="../packages.php" class="btn-hero-primary">
+                <a href="../packages/trek_list.php" class="btn-hero-primary">
                     <i class="ti ti-compass"></i> Explore Packages
                 </a>
-                <a href="../packages.php" class="btn-hero-secondary">
+                <a href="../packages/trek_list.php" class="btn-hero-secondary">
                     <i class="ti ti-map-2"></i> Plan a Trip
                 </a>
             </div>
@@ -849,7 +849,7 @@ img { display: block; max-width: 100%; }
 
     <!-- ── NEW: QUICK ACTIONS BAR ───────────── -->
     <div class="quick-actions-bar">
-        <a href="../packages.php" class="qa-btn qa-brand" id="qa-book">
+        <a href="../packages/trek_list.php" class="qa-btn qa-brand" id="qa-book">
             <div class="qa-icon-wrap"><i class="ti ti-bolt"></i></div>
             <div class="qa-btn-label">Book a Trip</div>
             <div class="qa-btn-sub">Explore & reserve</div>
@@ -859,7 +859,7 @@ img { display: block; max-width: 100%; }
             <div class="qa-btn-label">My Bookings</div>
             <div class="qa-btn-sub"><?= $total_bookings ?> total</div>
         </a>
-        <a href="../packages.php" class="qa-btn qa-amber" id="qa-explore">
+        <a href="../packages/trek_list.php" class="qa-btn qa-amber" id="qa-explore">
             <div class="qa-icon-wrap"><i class="ti ti-compass"></i></div>
             <div class="qa-btn-label">Explore</div>
             <div class="qa-btn-sub">All packages</div>
@@ -994,7 +994,7 @@ img { display: block; max-width: 100%; }
             <h2>🧭 Recommended Packages</h2>
             <p>Handpicked Nepal adventures for you</p>
         </div>
-        <a href="../packages.php" class="section-link">
+        <a href="../packages/trek_list.php" class="section-link">
             View all <i class="ti ti-arrow-right"></i>
         </a>
     </div>
@@ -1036,7 +1036,7 @@ img { display: block; max-width: 100%; }
                         <div class="pkg-price">$<?= number_format($pkg['price']) ?> <span>/ person</span></div>
                     </div>
                     <div class="pkg-actions">
-                        <a href="../package.php?id=<?= $pkg['id'] ?>" class="btn-view-pkg">
+                        <a href="../packages/trek_detail.php?id=<?= $pkg['id'] ?>" class="btn-view-pkg">
                             <i class="ti ti-eye"></i> Details
                         </a>
                         <a href="../booking/booking.php?package_id=<?= $pkg['id'] ?>" class="btn-book-pkg">
@@ -1122,7 +1122,7 @@ img { display: block; max-width: 100%; }
                 <h3>No adventures yet!</h3>
                 <p>You haven't booked any trips yet.<br>
                    Nepal's mountains are waiting for you.</p>
-                <a href="../packages.php" class="btn-explore">
+                <a href="../packages/trek_list.php" class="btn-explore">
                     <i class="ti ti-compass"></i> Browse Packages
                 </a>
             </div>
@@ -1195,7 +1195,7 @@ img { display: block; max-width: 100%; }
                 <div class="promo-banner">
                     <p>🎉 Limited Time Offer</p>
                     <h4>Save 15% on Pokhara Trek!</h4>
-                    <a href="../packages.php">Grab the Deal →</a>
+                    <a href="../packages/trek_list.php">Grab the Deal →</a>
                 </div>
 
                 <?php if (empty($notifs)): ?>
@@ -1403,3 +1403,4 @@ document.addEventListener('DOMContentLoaded', animateCounters);
 </script>
 </body>
 </html>
+

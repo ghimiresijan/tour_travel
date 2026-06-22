@@ -20,7 +20,7 @@ $packages = $pdo->query("SELECT * FROM packages $where $order")->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trek Packages — NepalTravels</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 </head>
 <body>
@@ -29,14 +29,14 @@ $packages = $pdo->query("SELECT * FROM packages $where $order")->fetchAll();
 <nav class="nb nb-light">
     <div class="nb-logo">Nepal<span>Travels</span></div>
     <ul class="nb-links">
-        <li><a href="index.php">Home</a></li>
-        <li><a href="packages.php" style="color:#1a1a1a;font-weight:700;">Packages</a></li>
+        <li><a href="../index.php">Home</a></li>
+        <li><a href="trek_list.php" style="color:#1a1a1a;font-weight:700;">Packages</a></li>
         <?php if (isset($_SESSION['user_id'])): ?>
-        <li><a href="user/dashboard.php">My Bookings</a></li>
-        <li><a href="auth/logout.php" class="nb-cta">Sign out</a></li>
+        <li><a href="../user/dashboard.php">My Bookings</a></li>
+        <li><a href="../auth/logout.php" class="nb-cta">Sign out</a></li>
         <?php else: ?>
-        <li><a href="auth/login.php">Sign in</a></li>
-        <li><a href="auth/register.php" class="nb-cta">Get started</a></li>
+        <li><a href="../auth/login.php">Sign in</a></li>
+        <li><a href="../auth/register.php" class="nb-cta">Get started</a></li>
         <?php endif; ?>
     </ul>
 </nav>
@@ -65,7 +65,7 @@ $packages = $pdo->query("SELECT * FROM packages $where $order")->fetchAll();
                 <i class="ti ti-filter" style="font-size:14px;vertical-align:-1px;margin-right:4px;"></i>Filter
             </button>
             <?php if ($difficulty || $sort !== 'popular'): ?>
-            <a href="packages.php" style="display:flex;align-items:center;gap:4px;font-size:13px;color:#aaa;padding:9px 0;">
+            <a href="trek_list.php" style="display:flex;align-items:center;gap:4px;font-size:13px;color:#aaa;padding:9px 0;">
                 <i class="ti ti-x" style="font-size:14px;"></i> Clear
             </a>
             <?php endif; ?>
@@ -77,7 +77,7 @@ $packages = $pdo->query("SELECT * FROM packages $where $order")->fetchAll();
         <div class="empty-state">
             <i class="ti ti-mountain-off"></i>
             <p>No packages match your filters.</p>
-            <a href="packages.php" class="btn-primary">Show all packages</a>
+            <a href="trek_list.php" class="btn-primary">Show all packages</a>
         </div>
     </div>
     <?php else: ?>
@@ -104,11 +104,11 @@ $packages = $pdo->query("SELECT * FROM packages $where $order")->fetchAll();
                 </div>
                 <p class="pkg-desc"><?= htmlspecialchars($pkg['description'] ?? '') ?></p>
                 <?php if (isset($_SESSION['user_id'])): ?>
-                <a href="booking/booking.php?package_id=<?= $pkg['id'] ?>" class="btn-book-pkg">
+                <a href="../booking/booking.php?package_id=<?= $pkg['id'] ?>" class="btn-book-pkg">
                     <i class="ti ti-backpack"></i> Book this trek
                 </a>
                 <?php else: ?>
-                <a href="auth/login.php" class="btn-book-pkg">
+                <a href="../auth/login.php" class="btn-book-pkg">
                     <i class="ti ti-login"></i> Sign in to book
                 </a>
                 <?php endif; ?>
@@ -121,3 +121,4 @@ $packages = $pdo->query("SELECT * FROM packages $where $order")->fetchAll();
 
 </body>
 </html>
+
