@@ -18,11 +18,11 @@ function loadEnv($path) {
 }
 loadEnv(__DIR__ . '/../.env');
 
-$db_host = getenv('DB_HOST') ?: 'pj6cf3akzhroy78pw21ot75u';
+$db_host = getenv('DB_HOST') ?: '127.0.0.1';
 $db_port = getenv('DB_PORT') ?: '3306';
-$db_name = getenv('DB_DATABASE') ?: 'default';
-$db_user = getenv('DB_USERNAME') ?: 'sijan';
-$db_pass = getenv('DB_PASSWORD') ?: 'sijan123';
+$db_name = getenv('DB_DATABASE') ?: 'nepaltravels';
+$db_user = getenv('DB_USERNAME') ?: 'root';
+$db_pass = getenv('DB_PASSWORD') ?: '';
 
 // Check if Coolify injected the DATABASE_URL environment variable
 $env_url = getenv('DATABASE_URL');

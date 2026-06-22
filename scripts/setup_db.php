@@ -14,11 +14,11 @@ function loadEnv($path) {
 }
 loadEnv(__DIR__ . '/../.env');
 
-$host   = getenv('DB_HOST')     ?: 'pj6cf3akzhroy78pw21ot75u';
+$host   = getenv('DB_HOST')     ?: '127.0.0.1';
 $port   = getenv('DB_PORT')     ?: '3306';
-$user   = getenv('DB_USERNAME') ?: 'sijan';
-$pass   = getenv('DB_PASSWORD') ?: 'sijan123';
-$dbname = getenv('DB_DATABASE') ?: 'default';
+$user   = getenv('DB_USERNAME') ?: 'root';
+$pass   = getenv('DB_PASSWORD') ?: '';
+$dbname = getenv('DB_DATABASE') ?: 'nepaltravels';
 
 $env_url = getenv('DATABASE_URL');
 if ($env_url) {

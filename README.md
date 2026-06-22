@@ -1,63 +1,74 @@
 # NepalTravels
 
-A complete Tour and Travel Booking Management System built with core PHP and MySQL.
+A PHP and MySQL tour booking app for browsing packages, creating bookings, and managing reservations as an admin.
 
-## 📂 Project Structure
-
-This project has been restructured for security and production readiness, especially tailored for containerized environments like **Coolify**.
+## Project Layout
 
 ```text
 /
-├── config/             # Secure configuration files (e.g., config.php)
-├── scripts/            # CLI utilities (e.g., setup_db.php)
-├── public/             # 🌐 Web Root (Configure your web server to serve this folder)
-│   ├── admin/          # Admin dashboard & management
-│   ├── auth/           # Login, registration, and logout logic
-│   ├── booking/        # Booking processing and status updates
-│   ├── payments/       # Payment gateway integrations (WIP)
-│   ├── user/           # Customer dashboard and profile
-│   ├── assets/         # CSS, JS, and static images
-│   ├── index.php       # Homepage
-│   └── package.php     # Individual package view
-├── .env.example        # Environment variables template
-└── README.md           # Project documentation
+├── config/          # Database/bootstrap configuration
+├── public/          # Browser-facing app entrypoint
+│   ├── admin/
+│   ├── assets/
+│   ├── auth/
+│   ├── booking/
+│   ├── user/
+│   ├── index.php
+│   ├── package.php
+│   └── packages.php
+├── scripts/         # CLI helpers such as DB setup and password hashing
+├── .env.example
+├── composer.json
+└── README.md
 ```
 
-## 🚀 Features
-*   **User Authentication**: Secure login and registration with password hashing.
-*   **Role-based Access**: Separate dashboards for `user` and `admin`.
-*   **Tour Packages**: Browse and view detailed itineraries for Himalayan treks.
-*   **Booking System**: Seamlessly book packages with dynamic price calculations.
-*   **Admin Management**: Admins can view and change booking statuses.
+## Features
 
-## 🛠️ Local Development Setup
+The app includes user registration and login, package browsing, booking creation, and admin-side booking management.
 
-1. **Clone the repository** and place it in your web server directory (e.g., `htdocs` for XAMPP).
-2. **Environment Variables**:
-   * Copy `.env.example` to a new file named `.env`.
-   * Update your MySQL database credentials inside `.env`.
-3. **Database Setup**:
-   * Open your terminal, navigate to the project root, and run the setup script:
-     ```bash
-     php scripts/setup_db.php
-     ```
-   * *This will automatically connect to your database, build the tables, and insert demo packages and an admin account.*
-4. **Serve the App**:
-   * Ensure your local web server (Apache/Nginx) sets the **Document Root** to the `public/` directory.
+## Run with XAMPP
 
-## ☁️ Deployment (Coolify)
+1. Copy the project folder into `xampp/htdocs`, for example `C:\xampp\htdocs\tour_travel`.
+2. Start Apache and MySQL from the XAMPP Control Panel.
+3. Create a database named `nepaltravels` in phpMyAdmin.
+4. Copy `.env.example` to `.env` if you want to override the defaults. XAMPP-local defaults are already:
+   ```env
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=nepaltravels
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+5. Open a terminal in the project root and run:
+   ```bash
+   php scripts/setup_db.php
+   ```
+6. Visit `http://localhost/tour_travel/public/` in your browser.
 
-This project is optimized for deployment on Coolify using Nixpacks.
+If you want the cleaner Apache URL `http://localhost/`, configure a virtual host or change the Apache document root to the project’s `public/` folder.
 
-1. **Create a PHP Application** in Coolify connected to your Git repository.
-2. **Set the Publish Directory**: In the Nixpacks build settings, ensure your publish directory is set to `/public`.
-3. **Link Database**: Create a MySQL/MariaDB database in Coolify and click **Link** on your Application settings. Coolify will automatically inject the `DATABASE_URL` environment variable.
-4. **Run Database Setup**: 
-   * Go to the **Terminal** tab of your deployed application in Coolify.
-   * Run `php scripts/setup_db.php` to initialize the production database.
-   * *Note: The app will securely connect to the internal Docker database network.*
+## Run Locally Without XAMPP
 
-## 🔐 Demo Credentials
-After running the setup script, you can log in with the following demo admin account:
-* **Email:** `admin@nepaltravels.com`
-* **Password:** `admin123`
+If you already have PHP installed, you can use the built-in server instead:
+
+```bash
+php -S 127.0.0.1:8000 -t public
+```
+
+Then open `http://127.0.0.1:8000`.
+
+## Deploy on Coolify
+
+1. Create a PHP app in Coolify from this repository.
+2. Set the app to serve `public/` when Coolify asks for a web root or publish directory.
+3. Link or create a MySQL/MariaDB database so Coolify injects `DATABASE_URL` or the equivalent `DB_*` environment values.
+4. Run `php scripts/setup_db.php` from the Coolify terminal after the database is available.
+
+If Coolify is configured to serve the repository root, the app will not have a web index there, so the correct fix is still to point the web root at `public/`.
+
+## Demo Credentials
+
+After running the setup script, use these seeded accounts:
+
+- Admin: `admin@nepal.com` / `admin123`
+- User: `user@nepal.com` / `user123`
