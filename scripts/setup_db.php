@@ -1,4 +1,14 @@
 <?php
+function out($msg) {
+    if (php_sapi_name() === 'cli') {
+        $msg = str_replace(['<br>', '<br/>', '<br />'], "\n", $msg);
+        $msg = strip_tags($msg);
+        echo $msg;
+    } else {
+        echo $msg;
+    }
+}
+
 function loadEnv($path) {
     if (!file_exists($path)) return;
     $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
@@ -34,9 +44,15 @@ if ($env_url) {
 }
 
 try {
-    $pdo = new PDO("mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4", $user, $pass);
+    // Connect to MySQL server first without selecting a database (so we don't crash if it doesn't exist yet)
+    $pdo = new PDO("mysql:host=$host;port=$port;charset=utf8mb4", $user, $pass);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    echo "✅ Connected to `$dbname`.<br><br>";
+    
+    // Create the database if it does not exist
+    $pdo->exec("CREATE DATABASE IF NOT EXISTS `$dbname` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+    $pdo->exec("USE `$dbname`");
+    
+    out("✅ Connected to and selected database `$dbname`.<br><br>");
 
     /* ── users ─────────────────────────────────────────── */
     $pdo->exec("CREATE TABLE IF NOT EXISTS users (
@@ -50,7 +66,7 @@ try {
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )");
     try { $pdo->exec("ALTER TABLE users ADD COLUMN is_blocked TINYINT(1) NOT NULL DEFAULT 0"); } catch(PDOException $e) {}
-    echo "Table `users` ready.<br>";
+    out("Table `users` ready.<br>");
 
     /* ── packages ──────────────────────────────────────── */
     $pdo->exec("CREATE TABLE IF NOT EXISTS packages (
@@ -66,7 +82,7 @@ try {
         created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )");
     try { $pdo->exec("ALTER TABLE packages ADD COLUMN location VARCHAR(255) AFTER description"); } catch(PDOException $e) {}
-    echo "Table `packages` ready.<br>";
+    out("Table `packages` ready.<br>");
 
     /* ── bookings ──────────────────────────────────────── */
     $pdo->exec("CREATE TABLE IF NOT EXISTS bookings (
@@ -87,7 +103,7 @@ try {
     try { $pdo->exec("ALTER TABLE bookings ADD COLUMN payment_status ENUM('pending','paid','failed') DEFAULT 'pending' AFTER status"); } catch(PDOException $e) {}
     try { $pdo->exec("ALTER TABLE bookings ADD COLUMN notes TEXT AFTER payment_status"); } catch(PDOException $e) {}
     try { $pdo->exec("ALTER TABLE bookings ADD COLUMN updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"); } catch(PDOException $e) {}
-    echo "Table `bookings` ready.<br><br>";
+    out("Table `bookings` ready.<br><br>");
 
     /* ── seed admin ────────────────────────────────────── */
     $s = $pdo->prepare("SELECT id FROM users WHERE email = ?");
@@ -95,7 +111,7 @@ try {
     if (!$s->fetch()) {
         $pdo->prepare("INSERT INTO users (name,email,password,role) VALUES ('Admin','admin@nepal.com',?,'admin')")
             ->execute([password_hash('admin123', PASSWORD_DEFAULT)]);
-        echo "Admin created (admin@nepal.com / admin123).<br>";
+        out("Admin created (admin@nepal.com / admin123).<br>");
     }
 
     /* ── seed user ─────────────────────────────────────── */
@@ -104,7 +120,7 @@ try {
     if (!$s->fetch()) {
         $pdo->prepare("INSERT INTO users (name,email,password,role) VALUES ('Test User','user@nepal.com',?,'user')")
             ->execute([password_hash('user123', PASSWORD_DEFAULT)]);
-        echo "User created (user@nepal.com / user123).<br>";
+        out("User created (user@nepal.com / user123).<br>");
     }
 
     /* ── seed packages ─────────────────────────────────── */
@@ -114,13 +130,20 @@ try {
         ('Pokhara & Annapurna','Lakeside paradise with mountain views, paragliding, and peaceful vibes.','Pokhara, Gandaki',7,599.00,'moderate',4130,'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=400&auto=format&fit=crop&q=80'),
         ('Chitwan Jungle Safari','Wildlife safari, elephant bathing, and Tharu cultural experience.','Chitwan, Narayani',4,349.00,'easy',415,'https://images.unsplash.com/photo-1593642532400-2682810df593?w=400&auto=format&fit=crop&q=80'),
         ('Lumbini Pilgrimage','Visit the birthplace of Lord Buddha and explore sacred monasteries.','Lumbini, Rupandehi',3,249.00,'easy',150,'https://images.unsplash.com/photo-1626621341519-0de3e3a6b5f2?w=400&auto=format&fit=crop&q=80')");
-        echo "Sample packages inserted.<br>";
+        out("Sample packages inserted.<br>");
     }
 
-    echo "<br><h2 style='color:green;font-family:sans-serif'>✅ Setup complete!</h2>";
-    echo "<a href='../public/index.php' style='font-family:sans-serif'>Homepage</a> &nbsp;|&nbsp;
-          <a href='../public/admin/admin_dashboard.php' style='font-family:sans-serif'>Admin Dashboard</a>";
+    out("<br>✅ Setup complete!<br>");
+    if (php_sapi_name() !== 'cli') {
+        echo "<a href='../public/index.php' style='font-family:sans-serif'>Homepage</a> &nbsp;|&nbsp;
+              <a href='../public/admin/admin_dashboard.php' style='font-family:sans-serif'>Admin Dashboard</a>";
+    }
 
 } catch (PDOException $e) {
-    die("<b style='color:red'>Setup failed:</b> " . $e->getMessage());
+    if (php_sapi_name() === 'cli') {
+        die("Setup failed: " . $e->getMessage() . "\n");
+    } else {
+        die("<b style='color:red'>Setup failed:</b> " . $e->getMessage());
+    }
 }
+
