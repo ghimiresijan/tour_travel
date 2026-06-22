@@ -10,13 +10,14 @@ $total_travelers = $pdo->query("SELECT COALESCE(SUM(travelers),0) FROM bookings 
 
 // Monthly Revenue
 $monthly = $pdo->query("
-    SELECT DATE_FORMAT(created_at,'%b %Y') AS month,
+    SELECT DATE_FORMAT(created_at, '%b %Y') AS month,
            MONTH(created_at) AS m, YEAR(created_at) AS y,
            COUNT(*) AS cnt,
            COALESCE(SUM(CASE WHEN payment_status='paid' THEN total_price ELSE 0 END),0) AS revenue
     FROM bookings
     WHERE created_at >= DATE_SUB(NOW(), INTERVAL 6 MONTH)
-    GROUP BY y, m ORDER BY y ASC, m ASC
+    GROUP BY YEAR(created_at), MONTH(created_at), DATE_FORMAT(created_at, '%b %Y')
+    ORDER BY y ASC, m ASC
 ")->fetchAll();
 
 // Package Popularity
@@ -26,7 +27,7 @@ $packages = $pdo->query("
            COALESCE(SUM(CASE WHEN b.payment_status='paid' THEN b.total_price ELSE 0 END), 0) AS total_revenue
     FROM packages p
     LEFT JOIN bookings b ON b.package_id = p.id
-    GROUP BY p.id ORDER BY booking_count DESC
+    GROUP BY p.id, p.name ORDER BY booking_count DESC
 ")->fetchAll();
 
 $pageTitle    = "Reports & Analytics";

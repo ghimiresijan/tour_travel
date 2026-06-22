@@ -33,13 +33,14 @@ $recent_users = $pdo->query("
 
 // Monthly Bookings (last 6 months)
 $monthly = $pdo->query("
-    SELECT DATE_FORMAT(created_at,'%b %Y') AS month,
+    SELECT DATE_FORMAT(created_at, '%b %Y') AS month,
            MONTH(created_at) AS m, YEAR(created_at) AS y,
            COUNT(*) AS cnt,
            COALESCE(SUM(CASE WHEN payment_status='paid' THEN total_price ELSE 0 END),0) AS revenue
     FROM bookings
     WHERE created_at >= DATE_SUB(NOW(), INTERVAL 6 MONTH)
-    GROUP BY y, m ORDER BY y ASC, m ASC
+    GROUP BY YEAR(created_at), MONTH(created_at), DATE_FORMAT(created_at, '%b %Y')
+    ORDER BY y ASC, m ASC
 ")->fetchAll();
 
 // Top Packages
@@ -48,13 +49,11 @@ $top_packages = $pdo->query("
            COALESCE(SUM(CASE WHEN b.payment_status='paid' THEN b.total_price ELSE 0 END),0) AS revenue
     FROM packages p
     LEFT JOIN bookings b ON b.package_id = p.id
-    GROUP BY p.id ORDER BY cnt DESC LIMIT 6
+    GROUP BY p.id, p.name ORDER BY cnt DESC LIMIT 6
 ")->fetchAll();
 $max_pkg_cnt = !empty($top_packages) ? max(array_column($top_packages, 'cnt')) : 1;
 
 // Flash messages
-$flash_success = $_SESSION['flash_success'] ?? '';
-$flash_error   = $_SESSION['flash_error']   ?? '';
 unset($_SESSION['flash_success'], $_SESSION['flash_error']);
 
 $pageTitle    = 'Dashboard';
