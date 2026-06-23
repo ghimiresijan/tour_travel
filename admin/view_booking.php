@@ -257,13 +257,13 @@ $pageSubtitle = "Manage details and invoice for booking #{$booking_id}.";
                                     <div style="font-weight:600;color:#111827;">Trek Booking: <?= htmlspecialchars($b['package_name']) ?></div>
                                     <div style="font-size:11px;color:#6b7280;">Preferred Start Date: <?= date('F j, Y', strtotime($b['travel_date'])) ?></div>
                                 </td>
-                                <td>$<?= number_format($b['package_price']) ?></td>
+                                <td><?= formatPrice($b['package_price']) ?></td>
                                 <td><?= $b['travelers'] ?></td>
-                                <td style="text-align:right;font-weight:600;color:#111827;">$<?= number_format($b['total_price']) ?></td>
+                                <td style="text-align:right;font-weight:600;color:#111827;"><?= formatPrice($b['total_price']) ?></td>
                             </tr>
                             <tr class="total-row">
                                 <td colspan="3" style="text-align:right;">Total Amount Due</td>
-                                <td style="text-align:right;color:#1e3a8a;">$<?= number_format($b['total_price']) ?></td>
+                                <td style="text-align:right;color:#1e3a8a;"><?= formatPrice($b['total_price']) ?></td>
                             </tr>
                         </tbody>
                     </table>

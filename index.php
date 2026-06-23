@@ -1,7 +1,11 @@
 <?php
-session_start();
+require_once __DIR__ . '/config/config.php';
 $loggedIn = isset($_SESSION['user_id']);
 $userName = $loggedIn ? ($_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION['name'] ?? 'User') : '';
+
+// Fetch dynamic packages from database
+$stmt = $pdo->query("SELECT * FROM packages ORDER BY id ASC LIMIT 4");
+$packages = $stmt->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -210,46 +214,18 @@ $userName = $loggedIn ? ($_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SE
         <h2 class="section-title">Popular <span>Tour Packages</span></h2>
         <p class="section-subtitle">Handpicked experiences that showcase the best of Nepal</p>
         <div class="packages-grid">
+            <?php foreach ($packages as $pkg): ?>
             <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="card-img" style="background-image: url('<?= htmlspecialchars($pkg['image_url'] ?? 'https://images.unsplash.com/photo-1533130061792-64b345e4a833?w=600&auto=format&fit=crop&q=70') ?>');"></div>
                 <div class="card-content">
-                    <h3 class="card-title">Everest Base Camp</h3>
-                    <div class="card-price">$1,299</div>
-                    <div class="card-duration"><i class="fas fa-calendar"></i> 14 Days &nbsp;|&nbsp; <i class="fas fa-mountain"></i> Hard</div>
-                    <p class="card-description">Trek to the foot of the world's highest mountain with expert guides.</p>
-                    <button class="book-btn" onclick="checkBooking()">View Details →</button>
+                    <h3 class="card-title"><?= htmlspecialchars($pkg['name']) ?></h3>
+                    <div class="card-price"><?= formatPrice($pkg['price']) ?></div>
+                    <div class="card-duration"><i class="fas fa-calendar"></i> <?= $pkg['duration_days'] ?> Days &nbsp;|&nbsp; <i class="fas fa-mountain"></i> <?= ucfirst($pkg['difficulty']) ?></div>
+                    <p class="card-description"><?= htmlspecialchars($pkg['description'] ?? '') ?></p>
+                    <a href="packages/trek_detail.php?id=<?= $pkg['id'] ?>" class="book-btn" style="text-align: center; display: block; text-decoration: none;">View Details →</a>
                 </div>
             </div>
-            <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
-                <div class="card-content">
-                    <h3 class="card-title">Pokhara & Annapurna</h3>
-                    <div class="card-price">$599</div>
-                    <div class="card-duration"><i class="fas fa-calendar"></i> 7 Days &nbsp;|&nbsp; <i class="fas fa-hiking"></i> Moderate</div>
-                    <p class="card-description">Lakeside paradise with mountain views, paragliding, and peaceful vibes.</p>
-                    <button class="book-btn" onclick="checkBooking()">View Details →</button>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1593642532400-2682810df593?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
-                <div class="card-content">
-                    <h3 class="card-title">Chitwan Jungle Safari</h3>
-                    <div class="card-price">$349</div>
-                    <div class="card-duration"><i class="fas fa-calendar"></i> 4 Days &nbsp;|&nbsp; <i class="fas fa-tree"></i> Easy</div>
-                    <p class="card-description">Wildlife safari, elephant bathing, and Tharu cultural experience.</p>
-                    <button class="book-btn" onclick="checkBooking()">View Details →</button>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1626621341519-0de3e3a6b5f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
-                <div class="card-content">
-                    <h3 class="card-title">Lumbini Pilgrimage</h3>
-                    <div class="card-price">$249</div>
-                    <div class="card-duration"><i class="fas fa-calendar"></i> 3 Days &nbsp;|&nbsp; <i class="fas fa-pray"></i> Easy</div>
-                    <p class="card-description">Visit the birthplace of Lord Buddha and explore sacred monasteries.</p>
-                    <button class="book-btn" onclick="checkBooking()">View Details →</button>
-                </div>
-            </div>
+            <?php endforeach; ?>
         </div>
     </div>
 </div>

@@ -18,6 +18,21 @@ function loadEnv($path) {
 }
 loadEnv(__DIR__ . '/../.env');
 
+// Autoload composer dependencies
+require_once __DIR__ . '/../vendor/autoload.php';
+
+// eSewa configuration
+define('ESEWA_ENVIRONMENT', getenv('ESEWA_ENVIRONMENT') ?: 'test');
+define('ESEWA_PRODUCT_CODE', getenv('ESEWA_PRODUCT_CODE') ?: 'EPAYTEST');
+define('ESEWA_SECRET_KEY', getenv('ESEWA_SECRET_KEY') ?: '8gBm/:&EnhH.1/q');
+
+// Dynamic base URL definition
+$base_url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://" . ($_SERVER['HTTP_HOST'] ?? 'localhost');
+if (strpos($_SERVER['REQUEST_URI'] ?? '', '/tour_travel') !== false) {
+    $base_url .= '/tour_travel';
+}
+define('SITE_URL', getenv('SITE_URL') ?: $base_url);
+
 $db_host = getenv('DB_HOST') ?: '127.0.0.1';
 $db_port = getenv('DB_PORT') ?: '3306';
 $db_name = getenv('DB_DATABASE') ?: 'nepaltravels';
@@ -85,5 +100,9 @@ function isAdmin(): bool {
 
 function sanitize(string $str): string {
     return htmlspecialchars(trim($str), ENT_QUOTES, 'UTF-8');
+}
+
+function formatPrice($price): string {
+    return 'Rs. ' . number_format((float)$price);
 }
 

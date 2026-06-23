@@ -126,12 +126,17 @@ try {
     /* ── seed packages ─────────────────────────────────── */
     if ($pdo->query("SELECT COUNT(*) FROM packages")->fetchColumn() == 0) {
         $pdo->exec("INSERT INTO packages (name,description,location,duration_days,price,difficulty,max_altitude,image_url) VALUES
-        ('Everest Base Camp','Trek to the foot of the world\'s highest mountain with expert guides.','Khumbu Region, Solukhumbu',14,1299.00,'hard',5364,'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=400&auto=format&fit=crop&q=80'),
-        ('Pokhara & Annapurna','Lakeside paradise with mountain views, paragliding, and peaceful vibes.','Pokhara, Gandaki',7,599.00,'moderate',4130,'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=400&auto=format&fit=crop&q=80'),
-        ('Chitwan Jungle Safari','Wildlife safari, elephant bathing, and Tharu cultural experience.','Chitwan, Narayani',4,349.00,'easy',415,'https://images.unsplash.com/photo-1593642532400-2682810df593?w=400&auto=format&fit=crop&q=80'),
-        ('Lumbini Pilgrimage','Visit the birthplace of Lord Buddha and explore sacred monasteries.','Lumbini, Rupandehi',3,249.00,'easy',150,'https://images.unsplash.com/photo-1626621341519-0de3e3a6b5f2?w=400&auto=format&fit=crop&q=80')");
+        ('Everest Base Camp','Trek to the foot of the world\'s highest mountain with expert guides.','Khumbu Region, Solukhumbu',14,170000.00,'hard',5364,'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=400&auto=format&fit=crop&q=80'),
+        ('Pokhara & Annapurna','Lakeside paradise with mountain views, paragliding, and peaceful vibes.','Pokhara, Gandaki',7,80000.00,'moderate',4130,'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=400&auto=format&fit=crop&q=80'),
+        ('Chitwan Jungle Safari','Wildlife safari, elephant bathing, and Tharu cultural experience.','Chitwan, Narayani',4,45000.00,'easy',415,'https://images.unsplash.com/photo-1593642532400-2682810df593?w=400&auto=format&fit=crop&q=80'),
+        ('Lumbini Pilgrimage','Visit the birthplace of Lord Buddha and explore sacred monasteries.','Lumbini, Rupandehi',3,30000.00,'easy',150,'https://images.unsplash.com/photo-1626621341519-0de3e3a6b5f2?w=400&auto=format&fit=crop&q=80')");
         out("Sample packages inserted.<br>");
     }
+
+    /* ── migrate existing USD prices to NPR ─────────────── */
+    $pdo->exec("UPDATE packages SET price = price * 130 WHERE price < 2000");
+    $pdo->exec("UPDATE bookings SET total_price = total_price * 130 WHERE total_price < 10000");
+    out("Existing packages and bookings with USD prices migrated to NPR.<br>");
 
     out("<br>✅ Setup complete!<br>");
     if (php_sapi_name() !== 'cli') {

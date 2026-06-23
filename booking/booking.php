@@ -35,11 +35,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $total = $pkg['price'] * $travelers;
         $stmt  = $pdo->prepare("
-            INSERT INTO bookings (user_id, package_id, travelers, travel_date, total_price, status, created_at)
-            VALUES (?, ?, ?, ?, ?, 'pending', NOW())
+            INSERT INTO bookings (user_id, package_id, travelers, travel_date, total_price, status, payment_status, created_at)
+            VALUES (?, ?, ?, ?, ?, 'pending', 'pending', NOW())
         ");
         $stmt->execute([$_SESSION['user_id'], $package_id, $travelers, $travel_date, $total]);
-        $success = true;
+        $booking_id = $pdo->lastInsertId();
+        header("Location: pay.php?booking_id=" . $booking_id);
+        exit();
     }
 }
 ?>
@@ -116,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="pkg-summary-sub"><?= $pkg['duration_days'] ?> days &middot; <?= ucfirst($pkg['difficulty']) ?></div>
                 </div>
                 <div class="pkg-summary-price">
-                    <div class="pkg-price-amount">$<?= number_format($pkg['price']) ?></div>
+                    <div class="pkg-price-amount"><?= formatPrice($pkg['price']) ?></div>
                     <div class="pkg-price-per">per person</div>
                 </div>
             </div>
@@ -154,7 +156,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <i class="ti ti-receipt"></i>
                         Total
                     </div>
-                    <div class="total-amount" id="total-display">$<?= number_format($pkg['price']) ?></div>
+                    <div class="total-amount" id="total-display"><?= formatPrice($pkg['price']) ?></div>
                 </div>
 
                 <button type="submit" class="btn-confirm">
@@ -188,9 +190,8 @@ function selectTravelers(n) {
     });
     const total = pricePerPerson * n;
     document.getElementById('total-display').textContent =
-        '$' + total.toLocaleString();
+        'Rs. ' + total.toLocaleString();
 }
 </script>
 </body>
 </html>
-

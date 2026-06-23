@@ -3,7 +3,8 @@
     "description": "Tour travel booking site",
     "type": "project",
     "require": {
-        "php": ">=8.2"
+        "php": ">=8.2",
+        "remotemerge/esewa-php-sdk": "^4.0"
     },
     "config": {
         "sort-packages": true

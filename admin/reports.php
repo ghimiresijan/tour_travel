@@ -96,13 +96,13 @@ $pageSubtitle = "Detailed charts and insights on sales, bookings, and destinatio
         <div class="stat-label">Total Bookings</div>
     </div>
     <div class="stat-card green">
-        <div class="stat-icon"><i class="ti ti-currency-dollar"></i></div>
-        <div class="stat-number">$<?= number_format($total_revenue) ?></div>
+        <div class="stat-icon"><i class="ti ti-currency-rupee"></i></div>
+        <div class="stat-number"><?= formatPrice($total_revenue) ?></div>
         <div class="stat-label">Total Revenue Collected</div>
     </div>
     <div class="stat-card amber">
         <div class="stat-icon"><i class="ti ti-clock"></i></div>
-        <div class="stat-number">$<?= number_format($pending_revenue) ?></div>
+        <div class="stat-number"><?= formatPrice($pending_revenue) ?></div>
         <div class="stat-label">Awaiting Payment</div>
     </div>
     <div class="stat-card purple">
@@ -160,7 +160,7 @@ $pageSubtitle = "Detailed charts and insights on sales, bookings, and destinatio
                     <td style="font-weight:600;color:#111827;"><?= htmlspecialchars($pkg['name']) ?></td>
                     <td><?= number_format($pkg['booking_count']) ?></td>
                     <td><?= number_format($pkg['total_travelers']) ?></td>
-                    <td style="font-weight:700;color:#111827;">$<?= number_format($pkg['total_revenue']) ?></td>
+                    <td style="font-weight:700;color:#111827;"><?= formatPrice($pkg['total_revenue']) ?></td>
                 </tr>
                 <?php endforeach; ?>
             </tbody>
@@ -208,7 +208,7 @@ new Chart(document.getElementById('revenueChart'), {
     data: {
         labels: months,
         datasets: [{
-            label: 'Revenue ($)',
+            label: 'Revenue (Rs.)',
             data: revenues,
             borderColor: '#10b981',
             backgroundColor: 'rgba(16, 185, 129, 0.08)',
@@ -223,7 +223,7 @@ new Chart(document.getElementById('revenueChart'), {
         responsive: true,
         plugins: { legend: { display: false } },
         scales: {
-            y: { beginAtZero: true, ticks: { callback: v => '$' + v.toLocaleString() } }
+            y: { beginAtZero: true, ticks: { callback: v => 'Rs. ' + v.toLocaleString() } }
         }
     }
 });

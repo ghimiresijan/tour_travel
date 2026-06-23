@@ -88,17 +88,17 @@ $pageSubtitle = "Monitorcollected, pending, and failed payment transactions.";
 <div class="stats-grid">
     <div class="stat-card green">
         <div class="stat-icon"><i class="ti ti-circle-check"></i></div>
-        <div class="stat-number">$<?= number_format($collected) ?></div>
+        <div class="stat-number"><?= formatPrice($collected) ?></div>
         <div class="stat-label">Collected (Paid)</div>
     </div>
     <div class="stat-card amber">
         <div class="stat-icon"><i class="ti ti-clock"></i></div>
-        <div class="stat-number">$<?= number_format($pending) ?></div>
+        <div class="stat-number"><?= formatPrice($pending) ?></div>
         <div class="stat-label">Awaiting Payment</div>
     </div>
     <div class="stat-card red">
         <div class="stat-icon"><i class="ti ti-circle-x"></i></div>
-        <div class="stat-number">$<?= number_format($failed) ?></div>
+        <div class="stat-number"><?= formatPrice($failed) ?></div>
         <div class="stat-label">Failed Invoices</div>
     </div>
 </div>
@@ -154,7 +154,7 @@ $pageSubtitle = "Monitorcollected, pending, and failed payment transactions.";
                             </select>
                         </form>
                     </td>
-                    <td style="font-weight:700;font-size:14px;color:#111827;">$<?= number_format($p['total_price']) ?></td>
+                    <td style="font-weight:700;font-size:14px;color:#111827;"><?= formatPrice($p['total_price']) ?></td>
                     <td>
                         <a href="view_booking.php?id=<?= $p['id'] ?>" class="btn-action btn-view" title="View Booking Details">
                             <i class="ti ti-eye"></i>

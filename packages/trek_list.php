@@ -90,7 +90,7 @@ $packages = $pdo->query("SELECT * FROM packages $where $order")->fetchAll();
             <div class="pkg-body">
                 <h3><?= htmlspecialchars($pkg['name']) ?></h3>
                 <div class="pkg-meta">
-                    <span class="pkg-price">$<?= number_format($pkg['price']) ?></span>
+                    <span class="pkg-price"><?= formatPrice($pkg['price']) ?></span>
                     <span class="pkg-days">
                         <i class="ti ti-calendar"></i>
                         <?= $pkg['duration_days'] ?> days

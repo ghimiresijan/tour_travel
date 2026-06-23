@@ -76,7 +76,7 @@ $packages = $pdo->query("SELECT * FROM packages ORDER BY id DESC")->fetchAll();
                             <td style="font-weight:600;color:#1a1a1a;"><?= htmlspecialchars($pkg['name']) ?></td>
                             <td><?= $pkg['duration_days'] ?> days</td>
                             <td><span class="pkg-diff <?= $pkg['difficulty'] ?>"><?= ucfirst($pkg['difficulty']) ?></span></td>
-                            <td style="font-weight:700;">$<?= number_format($pkg['price']) ?></td>
+                            <td style="font-weight:700;"><?= formatPrice($pkg['price']) ?></td>
                             <td><?= $pkg['max_altitude'] ? number_format($pkg['max_altitude']).'m' : '—' ?></td>
                             <td style="display:flex;gap:6px;">
                                 <a href="edit_package.php?id=<?= $pkg['id'] ?>" 

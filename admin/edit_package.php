@@ -92,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
                     <div class="fg">
-                        <label>Price (USD) *</label>
+                        <label>Price (NPR) *</label>
                         <input type="number" name="price" value="<?= $pkg['price'] ?>" min="0" step="0.01" required>
                     </div>
                     <div class="fg">

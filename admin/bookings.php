@@ -298,7 +298,7 @@ $pageSubtitle = 'View, update, and manage customer travel bookings.';
                             </select>
                         </form>
                     </td>
-                    <td style="font-weight:700;font-size:14px;color:#111827;">$<?= number_format($b['total_price']) ?></td>
+                    <td style="font-weight:700;font-size:14px;color:#111827;"><?= formatPrice($b['total_price']) ?></td>
                     <td>
                         <div style="display:flex;gap:6px;">
                             <a href="view_booking.php?id=<?= $b['id'] ?>" class="btn-action btn-view" title="View Booking Details">

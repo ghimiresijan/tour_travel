@@ -309,7 +309,7 @@ if (!$pkg) {
         <!-- Sidebar Card -->
         <div class="booking-sidebar-card">
             <div class="sidebar-price-label">Price per person</div>
-            <div class="sidebar-price">$<?= number_format($pkg['price']) ?> <span>USD</span></div>
+            <div class="sidebar-price"><?= formatPrice($pkg['price']) ?> <span>NPR</span></div>
             
             <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;font-size:13px;color:#555;padding-bottom:16px;border-bottom:1px solid #f0ece8;">
                 <div style="display:flex;justify-content:between;align-items:center;">

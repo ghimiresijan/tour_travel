@@ -899,9 +899,9 @@ img { display: block; max-width: 100%; }
         </div>
         <div class="stat-card s-purple">
             <div class="stat-top">
-                <div class="stat-icon-box"><i class="ti ti-currency-dollar"></i></div>
+                <div class="stat-icon-box"><i class="ti ti-currency-rupee"></i></div>
             </div>
-            <div class="stat-num">$<?= number_format($total_spent) ?></div>
+            <div class="stat-num"><?= formatPrice($total_spent) ?></div>
             <div class="stat-label">Total Spent</div>
             <div class="stat-desc">Confirmed payments</div>
         </div>
@@ -1033,7 +1033,7 @@ img { display: block; max-width: 100%; }
                 </div>
                 <div class="pkg-price-row">
                     <div>
-                        <div class="pkg-price">$<?= number_format($pkg['price']) ?> <span>/ person</span></div>
+                        <div class="pkg-price"><?= formatPrice($pkg['price']) ?> <span>/ person</span></div>
                     </div>
                     <div class="pkg-actions">
                         <a href="../packages/trek_detail.php?id=<?= $pkg['id'] ?>" class="btn-view-pkg">
@@ -1162,11 +1162,16 @@ img { display: block; max-width: 100%; }
                                 <?= ucfirst($b['payment_status']) ?>
                             </span>
                         </td>
-                        <td style="font-weight:800;font-size:14px;">$<?= number_format($b['total_price']) ?></td>
+                        <td style="font-weight:800;font-size:14px;"><?= formatPrice($b['total_price']) ?></td>
                         <td style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                             <a href="../booking/booking.php?package_id=<?= $b['package_id'] ?>" class="btn-tbl">
                                 <i class="ti ti-eye"></i> View
                             </a>
+                            <?php if ($b['payment_status'] === 'pending' && $b['status'] !== 'cancelled'): ?>
+                            <a href="../booking/pay.php?booking_id=<?= $b['id'] ?>" class="btn-book-again" style="background:#f4a45a;color:#1a202c;border:none;">
+                                <i class="ti ti-credit-card"></i> Pay Now
+                            </a>
+                            <?php endif; ?>
                             <?php if ($b['status'] !== 'cancelled'): ?>
                             <a href="../booking/booking.php?package_id=<?= $b['package_id'] ?>" class="btn-book-again">
                                 <i class="ti ti-refresh"></i> Book Again
@@ -1320,7 +1325,7 @@ function renderWishlist() {
             </div>
             <div style="flex:1;min-width:0;">
                 <div style="font-size:12px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.name}</div>
-                <div style="font-size:11px;color:var(--text-muted);">$${Number(p.price).toLocaleString()} · ${p.duration}d</div>
+                <div style="font-size:11px;color:var(--text-muted);">Rs. ${Number(p.price).toLocaleString()} · ${p.duration}d</div>
             </div>
             <a href="../booking/booking.php?package_id=${p.id}" style="font-size:11px;font-weight:700;color:var(--brand);white-space:nowrap;">Book</a>
         </div>`;
@@ -1370,7 +1375,8 @@ function animateCounters() {
     const counters = document.querySelectorAll('.stat-num');
     counters.forEach(counter => {
         let text = counter.innerText;
-        let isCurrency = text.startsWith('$');
+        let isCurrency = text.startsWith('$') || text.startsWith('Rs.');
+        let prefix = text.startsWith('$') ? '$' : (text.startsWith('Rs.') ? 'Rs. ' : '');
         let rawVal = text.replace(/[^0-9.]/g, '');
         if (!rawVal) return;
         
@@ -1384,7 +1390,7 @@ function animateCounters() {
             let current = Math.floor(progress * target);
             
             if (isCurrency) {
-                counter.innerText = '$' + current.toLocaleString();
+                counter.innerText = prefix + current.toLocaleString();
             } else {
                 counter.innerText = current.toLocaleString();
             }

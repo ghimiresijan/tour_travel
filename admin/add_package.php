@@ -84,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
                     <div class="fg">
-                        <label>Price (USD) *</label>
+                        <label>Price (NPR) *</label>
                         <input type="number" name="price" placeholder="e.g. 1200" min="0" step="0.01"
                                value="<?= htmlspecialchars($_POST['price'] ?? '') ?>" required>
                     </div>

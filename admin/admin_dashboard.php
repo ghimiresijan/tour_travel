@@ -271,7 +271,7 @@ $pageSubtitle = 'Welcome back, ' . explode(' ', $_SESSION['user_name'])[0] . '!'
         </div>
         <div class="today-chip">
             <div class="today-chip-label">Today's Revenue</div>
-            <div class="today-chip-val">$<?= number_format($today_revenue) ?></div>
+            <div class="today-chip-val"><?= formatPrice($today_revenue) ?></div>
         </div>
         <div class="today-chip">
             <div class="today-chip-label">New Users Today</div>
@@ -330,7 +330,7 @@ $pageSubtitle = 'Welcome back, ' . explode(' ', $_SESSION['user_name'])[0] . '!'
         </div>
     </div>
     <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
-        <div class="rev-alert-amount">$<?= number_format($pending_revenue) ?></div>
+        <div class="rev-alert-amount"><?= formatPrice($pending_revenue) ?></div>
         <a href="bookings.php?status=confirmed&payment=pending" class="btn-alert-cta">
             <i class="ti ti-eye"></i> View Pending
         </a>
@@ -366,8 +366,8 @@ $pageSubtitle = 'Welcome back, ' . explode(' ', $_SESSION['user_name'])[0] . '!'
         <div class="stat-label">Customers</div>
     </div>
     <div class="stat-card teal">
-        <div class="stat-icon"><i class="ti ti-currency-dollar"></i></div>
-        <div class="stat-number">$<?= number_format($total_revenue) ?></div>
+        <div class="stat-icon"><i class="ti ti-currency-rupee"></i></div>
+        <div class="stat-number"><?= formatPrice($total_revenue) ?></div>
         <div class="stat-label">Revenue (Paid)</div>
     </div>
 </div>
@@ -534,7 +534,7 @@ $pageSubtitle = 'Welcome back, ' . explode(' ', $_SESSION['user_name'])[0] . '!'
                     <div>
                         <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
                             <span style="color:var(--text-secondary)">Collected</span>
-                            <strong>$<?= number_format($total_revenue) ?></strong>
+                            <strong><?= formatPrice($total_revenue) ?></strong>
                         </div>
                         <div class="progress-bar">
                             <?php $pct = $total_revenue + $pending_revenue > 0 ? ($total_revenue / ($total_revenue + $pending_revenue) * 100) : 0; ?>
@@ -544,7 +544,7 @@ $pageSubtitle = 'Welcome back, ' . explode(' ', $_SESSION['user_name'])[0] . '!'
                     <div>
                         <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
                             <span style="color:var(--text-secondary)">Awaiting Payment</span>
-                            <strong style="color:var(--amber)">$<?= number_format($pending_revenue) ?></strong>
+                            <strong style="color:var(--amber)"><?= formatPrice($pending_revenue) ?></strong>
                         </div>
                         <div class="progress-bar">
                             <div class="progress-fill fill-amber" style="width:<?= round(100 - $pct) ?>%"></div>
@@ -599,7 +599,7 @@ new Chart(document.getElementById('revenueChart'), {
     data: {
         labels: months,
         datasets: [{
-            label: 'Revenue ($)',
+            label: 'Revenue (Rs.)',
             data: revenues,
             borderColor: '#10b981',
             backgroundColor: 'rgba(16,185,129,0.08)',
@@ -614,7 +614,7 @@ new Chart(document.getElementById('revenueChart'), {
         responsive: true, maintainAspectRatio: true,
         plugins: { legend: { display: false } },
         scales: {
-            y: { beginAtZero: true, ticks: { callback: v => '$'+v.toLocaleString() }, grid: { color: '#f3f4f6' } },
+            y: { beginAtZero: true, ticks: { callback: v => 'Rs. '+v.toLocaleString() }, grid: { color: '#f3f4f6' } },
             x: { grid: { display: false } }
         }
     }
@@ -637,7 +637,8 @@ function animateCounters() {
     const counters = document.querySelectorAll('.stat-number, .today-chip-val');
     counters.forEach(counter => {
         let text = counter.innerText;
-        let isCurrency = text.startsWith('$');
+        let isCurrency = text.startsWith('$') || text.startsWith('Rs.');
+        let prefix = text.startsWith('$') ? '$' : (text.startsWith('Rs.') ? 'Rs. ' : '');
         let rawVal = text.replace(/[^0-9.]/g, '');
         if (!rawVal) return;
         
@@ -652,7 +653,7 @@ function animateCounters() {
             let current = Math.floor(progress * target);
             
             if (isCurrency) {
-                counter.innerText = '$' + current.toLocaleString();
+                counter.innerText = prefix + current.toLocaleString();
             } else {
                 counter.innerText = current.toLocaleString();
             }
