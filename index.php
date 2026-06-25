@@ -381,7 +381,7 @@ $packages = $stmt->fetchAll();
     <div class="grid">
         <?php foreach ($packages as $pkg): ?>
         <div class="card">
-            <div class="card-img" style="background-image: url('<?= htmlspecialchars($pkg['image_url'] ?? 'https://images.unsplash.com/photo-1533130061792-64b345e4a833?w=600&auto=format&fit=crop&q=70') ?>');"></div>
+            <div class="card-img" style="background-image: url('<?= htmlspecialchars($pkg['image'] ?? 'https://images.unsplash.com/photo-1533130061792-64b345e4a833?w=600&auto=format&fit=crop&q=70') ?>');"></div>
             <div class="card-body">
                 <h3><?= htmlspecialchars($pkg['name']) ?></h3>
                 <div class="price"><?= formatPrice($pkg['price']) ?></div>
