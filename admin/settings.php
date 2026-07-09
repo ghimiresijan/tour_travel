@@ -112,19 +112,19 @@ $pageSubtitle = "Manage administrator credentials and profile options.";
             <form method="POST" style="display:flex;flex-direction:column;gap:16px;">
                 <input type="hidden" name="action" value="update_profile">
                 
-                <div class="fg">
-                    <label>Administrator Name *</label>
-                    <input type="text" name="name" value="<?= htmlspecialchars($u['name']) ?>" required style="width:100%;padding:10px 14px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;outline:none;">
+                <div class="form-group">
+                    <label class="form-label">Administrator Name *</label>
+                    <input type="text" name="name" class="form-input" value="<?= htmlspecialchars($u['name']) ?>" required>
                 </div>
                 
-                <div class="fg">
-                    <label>Email Address *</label>
-                    <input type="email" name="email" value="<?= htmlspecialchars($u['email']) ?>" required style="width:100%;padding:10px 14px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;outline:none;">
+                <div class="form-group">
+                    <label class="form-label">Email Address *</label>
+                    <input type="email" name="email" class="form-input" value="<?= htmlspecialchars($u['email']) ?>" required>
                 </div>
                 
-                <div class="fg">
-                    <label>Phone Number</label>
-                    <input type="text" name="phone" value="<?= htmlspecialchars($u['phone'] ?? '') ?>" style="width:100%;padding:10px 14px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;outline:none;">
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="text" name="phone" class="form-input" value="<?= htmlspecialchars($u['phone'] ?? '') ?>">
                 </div>
                 
                 <button type="submit" class="btn-primary" style="align-self:start;padding:10px 20px;">Save Profile Details</button>
@@ -141,22 +141,22 @@ $pageSubtitle = "Manage administrator credentials and profile options.";
             <form method="POST" style="display:flex;flex-direction:column;gap:16px;">
                 <input type="hidden" name="action" value="update_password">
                 
-                <div class="fg">
-                    <label>Current Password *</label>
-                    <input type="password" name="current_password" required placeholder="Enter current password" style="width:100%;padding:10px 14px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;outline:none;">
+                <div class="form-group">
+                    <label class="form-label">Current Password *</label>
+                    <input type="password" name="current_password" class="form-input" required placeholder="Enter current password">
                 </div>
                 
-                <div class="fg">
-                    <label>New Password *</label>
-                    <input type="password" name="new_password" required placeholder="Minimum 6 characters" style="width:100%;padding:10px 14px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;outline:none;">
+                <div class="form-group">
+                    <label class="form-label">New Password *</label>
+                    <input type="password" name="new_password" class="form-input" required placeholder="Minimum 6 characters">
                 </div>
                 
-                <div class="fg">
-                    <label>Confirm New Password *</label>
-                    <input type="password" name="confirm_password" required placeholder="Repeat new password" style="width:100%;padding:10px 14px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;outline:none;">
+                <div class="form-group">
+                    <label class="form-label">Confirm New Password *</label>
+                    <input type="password" name="confirm_password" class="form-input" required placeholder="Repeat new password">
                 </div>
                 
-                <button type="submit" class="btn-primary" style="align-self:start;padding:10px 20px;background:#1a1a1a;">Update Password</button>
+                <button type="submit" class="btn-primary" style="align-self:start;padding:10px 20px;">Update Password</button>
             </form>
         </div>
     </div>

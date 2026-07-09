@@ -1,1239 +1,531 @@
-/* ═══════════════════════════════════════════════════════════════
-   NepalTravels Admin — Redesigned CSS
-   Palette: Deep Slate sidebar · Warm Canvas · Saffron accent · Emerald positive
-   Type: DM Sans (UI) + Playfair Display (display)
-   ═══════════════════════════════════════════════════════════════ */
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap');
-
-/* ── Tokens ─────────────────────────────────────────────────── */
-:root {
-  /* Surfaces */
-  --surface-bg:        #f7f6f3;
-  --surface-card:      #ffffff;
-  --surface-card-alt:  #fafaf8;
-  --surface-hover:     #f1f0ec;
-
-  /* Sidebar */
-  --sidebar-bg:        #0d1117;
-  --sidebar-border:    rgba(255,255,255,0.06);
-  --sidebar-text:      #94a3b8;
-  --sidebar-text-active: #ffffff;
-  --sidebar-accent:    #f59e0b;
-
-  /* Borders */
-  --border:            #e8e5de;
-  --border-strong:     #d1cdc3;
-
-  /* Text */
-  --text-primary:      #1a1814;
-  --text-secondary:    #6b6760;
-  --text-muted:        #9ca3a0;
-
-  /* Accent palette */
-  --saffron:           #f59e0b;
-  --saffron-light:     rgba(245,158,11,0.12);
-  --saffron-dark:      #b45309;
-  --emerald:           #059669;
-  --emerald-light:     rgba(5,150,105,0.10);
-  --ruby:              #dc2626;
-  --ruby-light:        rgba(220,38,38,0.10);
-  --cobalt:            #2563eb;
-  --cobalt-light:      rgba(37,99,235,0.10);
-  --violet:            #7c3aed;
-  --violet-light:      rgba(124,58,237,0.10);
-  --amber:             #f59e0b;
-
-  /* Radii */
-  --r-sm:   8px;
-  --r-md:   12px;
-  --r-lg:   16px;
-  --r-xl:   22px;
-
-  /* Shadows */
-  --shadow-xs:  0 1px 2px rgba(0,0,0,0.04);
-  --shadow-sm:  0 2px 8px rgba(0,0,0,0.06);
-  --shadow-md:  0 4px 20px rgba(0,0,0,0.08);
-  --shadow-lg:  0 8px 32px rgba(0,0,0,0.12);
-
-  /* Transitions */
-  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-/* ── Reset ──────────────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { font-size: 16px; -webkit-font-smoothing: antialiased; }
-
-body {
-  font-family: 'DM Sans', system-ui, sans-serif;
-  background: var(--surface-bg);
-  color: var(--text-primary);
-  line-height: 1.5;
-  min-height: 100vh;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   LAYOUT
-   ═══════════════════════════════════════════════════════════════ */
-.admin-layout {
-  display: flex;
-  min-height: 100vh;
-}
-
-.admin-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.admin-content {
-  flex: 1;
-  padding: 28px 32px 48px;
-  max-width: 1400px;
-  width: 100%;
-  margin: 0 auto;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   SIDEBAR
-   ═══════════════════════════════════════════════════════════════ */
-.admin-sidebar {
-  width: 240px;
-  flex-shrink: 0;
-  background: var(--sidebar-bg);
-  display: flex;
-  flex-direction: column;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
-  overflow-x: hidden;
-  /* Topographic SVG pattern — subtle terrain texture */
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cpath d='M0 50 Q25 30 50 50 T100 50' fill='none' stroke='rgba(255,255,255,0.025)' stroke-width='1'/%3E%3Cpath d='M0 65 Q25 45 50 65 T100 65' fill='none' stroke='rgba(255,255,255,0.02)' stroke-width='1'/%3E%3Cpath d='M0 35 Q25 15 50 35 T100 35' fill='none' stroke='rgba(255,255,255,0.02)' stroke-width='1'/%3E%3C/svg%3E");
-}
-
-.sidebar-logo {
-  padding: 24px 20px 20px;
-  border-bottom: 1px solid var(--sidebar-border);
-}
-
-.sidebar-logo a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-}
-
-.sidebar-logo-icon {
-  width: 36px;
-  height: 36px;
-  background: linear-gradient(135deg, var(--saffron), #fb923c);
-  border-radius: var(--r-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  flex-shrink: 0;
-}
-
-.sidebar-logo-text {
-  font-family: 'Playfair Display', serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: #fff;
-  line-height: 1.2;
-  letter-spacing: -0.2px;
-}
-
-.sidebar-logo-sub {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 10px;
-  font-weight: 500;
-  color: var(--sidebar-text);
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-}
-
-.sidebar-nav {
-  flex: 1;
-  padding: 16px 12px;
-}
-
-.sidebar-section-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.25);
-  padding: 12px 8px 6px;
-}
-
-.sidebar-link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 10px;
-  border-radius: var(--r-sm);
-  text-decoration: none;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--sidebar-text);
-  transition: all 0.15s var(--ease);
-  margin-bottom: 2px;
-}
-
-.sidebar-link i { font-size: 17px; flex-shrink: 0; }
-
-.sidebar-link:hover {
-  background: rgba(255,255,255,0.07);
-  color: #e2e8f0;
-}
-
-.sidebar-link.active {
-  background: rgba(245,158,11,0.15);
-  color: var(--saffron);
-  font-weight: 600;
-}
-
-.sidebar-link.active i { color: var(--saffron); }
-
-.sidebar-badge {
-  margin-left: auto;
-  background: var(--saffron);
-  color: #000;
-  font-size: 10px;
-  font-weight: 800;
-  padding: 2px 7px;
-  border-radius: 20px;
-  line-height: 1.4;
-}
-
-.sidebar-footer {
-  padding: 16px 12px;
-  border-top: 1px solid var(--sidebar-border);
-}
-
-.sidebar-user {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px;
-  border-radius: var(--r-sm);
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.sidebar-user:hover { background: rgba(255,255,255,0.06); }
-
-.sidebar-avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--cobalt), var(--violet));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 800;
-  color: #fff;
-  flex-shrink: 0;
-}
-
-.sidebar-user-name {
-  font-size: 13px;
-  font-weight: 600;
-  color: #e2e8f0;
-}
-
-.sidebar-user-role {
-  font-size: 11px;
-  color: var(--sidebar-text);
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   TOP NAV
-   ═══════════════════════════════════════════════════════════════ */
-.admin-topnav {
-  background: var(--surface-card);
-  border-bottom: 1px solid var(--border);
-  padding: 0 32px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.topnav-search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--surface-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  padding: 7px 14px;
-  font-size: 13px;
-  color: var(--text-secondary);
-  min-width: 220px;
-  cursor: pointer;
-  transition: border-color 0.15s;
-}
-.topnav-search:hover { border-color: var(--border-strong); }
-.topnav-search i { font-size: 15px; }
-
-.topnav-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.topnav-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--r-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  color: var(--text-secondary);
-  font-size: 18px;
-  transition: all 0.15s;
-  position: relative;
-  text-decoration: none;
-}
-.topnav-btn:hover { background: var(--surface-hover); color: var(--text-primary); }
-
-.topnav-notif-dot {
-  position: absolute;
-  top: 6px; right: 6px;
-  width: 7px; height: 7px;
-  background: var(--ruby);
-  border-radius: 50%;
-  border: 2px solid var(--surface-card);
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   PAGE HEADER
-   ═══════════════════════════════════════════════════════════════ */
-.page-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 28px;
-}
-
-.page-header-left h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: -0.5px;
-  line-height: 1.2;
-}
-
-.page-header-left p {
-  font-size: 13.5px;
-  color: var(--text-secondary);
-  margin-top: 4px;
-  font-weight: 400;
-}
-
-/* ── Breadcrumb ──────────────────────────────────────────────── */
-.breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-.breadcrumb a { color: var(--text-muted); text-decoration: none; }
-.breadcrumb a:hover { color: var(--text-primary); }
-.breadcrumb i { font-size: 12px; }
-
-/* ═══════════════════════════════════════════════════════════════
-   BUTTONS
-   ═══════════════════════════════════════════════════════════════ */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--text-primary);
-  color: #fff;
-  padding: 9px 18px;
-  border-radius: var(--r-sm);
-  font-size: 13.5px;
-  font-weight: 600;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  transition: all 0.15s var(--ease);
-  white-space: nowrap;
-}
-.btn-primary:hover {
-  background: #2d2a25;
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--surface-card);
-  color: var(--text-primary);
-  padding: 8px 16px;
-  border-radius: var(--r-sm);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  border: 1px solid var(--border);
-  cursor: pointer;
-  transition: all 0.15s var(--ease);
-  white-space: nowrap;
-}
-.btn-secondary:hover {
-  background: var(--surface-hover);
-  border-color: var(--border-strong);
-}
-
-.btn-danger {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--ruby-light);
-  color: var(--ruby);
-  padding: 8px 16px;
-  border-radius: var(--r-sm);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  border: 1px solid rgba(220,38,38,0.2);
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.btn-danger:hover { background: var(--ruby); color: #fff; }
-
-/* ═══════════════════════════════════════════════════════════════
-   TODAY BANNER (Live Clock)
-   ═══════════════════════════════════════════════════════════════ */
-.today-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--text-primary);
-  border-radius: var(--r-lg);
-  padding: 20px 26px;
-  margin-bottom: 22px;
-  gap: 20px;
-  flex-wrap: wrap;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Mountain silhouette accent */
-.today-banner::after {
-  content: '';
-  position: absolute;
-  right: 0; bottom: 0;
-  width: 260px; height: 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 80'%3E%3Cpolygon points='0,80 60,20 100,45 140,0 180,35 220,15 260,40 260,80' fill='rgba(255,255,255,0.035)'/%3E%3C/svg%3E");
-  background-size: cover;
-  background-position: bottom;
-  pointer-events: none;
-}
-
-.today-clock-side {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  position: relative;
-  z-index: 1;
-}
-
-.today-clock-icon {
-  width: 44px; height: 44px;
-  border-radius: var(--r-sm);
-  background: rgba(245,158,11,0.15);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 22px;
-  color: var(--saffron);
-}
-
-.today-date {
-  font-size: 11px;
-  color: rgba(255,255,255,0.45);
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  margin-bottom: 3px;
-}
-
-.today-time {
-  font-size: 30px;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: -1.5px;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-
-.today-chips {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  position: relative;
-  z-index: 1;
-}
-
-.today-chip {
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: var(--r-md);
-  padding: 12px 20px;
-  min-width: 128px;
-}
-
-.today-chip-label {
-  font-size: 10px;
-  color: rgba(255,255,255,0.45);
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-
-.today-chip-val {
-  font-size: 22px;
-  font-weight: 800;
-  color: #fff;
-  line-height: 1;
-  letter-spacing: -0.5px;
-}
-
-.today-chip-val.accent { color: var(--saffron); }
-
-/* ═══════════════════════════════════════════════════════════════
-   QUICK ACTION CARDS
-   ═══════════════════════════════════════════════════════════════ */
-.quick-actions-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.qa-card {
-  background: var(--surface-card);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 18px 16px;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.18s var(--ease);
-  box-shadow: var(--shadow-xs);
-}
-
-.qa-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--border-strong);
-}
-
-.qa-icon {
-  width: 42px; height: 42px;
-  border-radius: var(--r-sm);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
-  flex-shrink: 0;
-  transition: transform 0.18s;
-}
-.qa-card:hover .qa-icon { transform: scale(1.08); }
-
-.qa-blue   .qa-icon { background: var(--cobalt-light);  color: var(--cobalt); }
-.qa-green  .qa-icon { background: var(--emerald-light); color: var(--emerald); }
-.qa-purple .qa-icon { background: var(--violet-light);  color: var(--violet); }
-.qa-amber  .qa-icon { background: var(--saffron-light); color: var(--saffron-dark); }
-
-.qa-label {
-  font-size: 11px;
-  color: var(--text-muted);
-  font-weight: 600;
-  letter-spacing: 0.2px;
-  margin-bottom: 2px;
-}
-
-.qa-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.qa-arrow {
-  margin-left: auto;
-  font-size: 15px;
-  color: var(--border-strong);
-  transition: color 0.15s, transform 0.15s;
-}
-.qa-card:hover .qa-arrow {
-  color: var(--text-secondary);
-  transform: translateX(3px);
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   PENDING REVENUE ALERT
-   ═══════════════════════════════════════════════════════════════ */
-.revenue-alert {
-  background: #fffbeb;
-  border: 1.5px solid #fcd34d;
-  border-left: 4px solid var(--saffron);
-  border-radius: var(--r-md);
-  padding: 16px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 24px;
-  flex-wrap: wrap;
-}
-
-.rev-alert-left {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.rev-alert-icon {
-  width: 42px; height: 42px;
-  border-radius: var(--r-sm);
-  background: rgba(245,158,11,0.15);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
-  color: var(--saffron-dark);
-  flex-shrink: 0;
-}
-
-.rev-alert-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: #78350f;
-  margin-bottom: 3px;
-}
-
-.rev-alert-sub {
-  font-size: 12.5px;
-  color: #92400e;
-}
-
-.rev-alert-amount {
-  font-size: 26px;
-  font-weight: 900;
-  color: #78350f;
-  letter-spacing: -0.5px;
-}
-
-.btn-alert-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--saffron-dark);
-  color: #fff;
-  padding: 8px 16px;
-  border-radius: var(--r-sm);
-  font-size: 12.5px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background 0.15s;
-  white-space: nowrap;
-}
-.btn-alert-cta:hover { background: #92400e; }
-
-/* ═══════════════════════════════════════════════════════════════
-   STAT CARDS
-   ═══════════════════════════════════════════════════════════════ */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 14px;
-  margin-bottom: 24px;
-}
-
-.stat-card {
-  background: var(--surface-card);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 20px 18px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: var(--shadow-xs);
-  transition: all 0.18s var(--ease);
-}
-
-.stat-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-}
-
-/* Left bar accent — cleaner than full colored card */
-.stat-card::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 3px;
-  border-radius: 0 2px 2px 0;
-}
-
-.stat-card.blue::before   { background: var(--cobalt); }
-.stat-card.amber::before  { background: var(--saffron); }
-.stat-card.green::before  { background: var(--emerald); }
-.stat-card.red::before    { background: var(--ruby); }
-.stat-card.purple::before { background: var(--violet); }
-.stat-card.teal::before   { background: #0891b2; }
-
-.stat-icon {
-  width: 36px; height: 36px;
-  border-radius: var(--r-sm);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px;
-  margin-bottom: 14px;
-}
-
-.stat-card.blue   .stat-icon { background: var(--cobalt-light);  color: var(--cobalt); }
-.stat-card.amber  .stat-icon { background: var(--saffron-light); color: var(--saffron-dark); }
-.stat-card.green  .stat-icon { background: var(--emerald-light); color: var(--emerald); }
-.stat-card.red    .stat-icon { background: var(--ruby-light);    color: var(--ruby); }
-.stat-card.purple .stat-icon { background: var(--violet-light);  color: var(--violet); }
-.stat-card.teal   .stat-icon { background: rgba(8,145,178,0.10); color: #0891b2; }
-
-.stat-number {
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--text-primary);
-  letter-spacing: -0.5px;
-  line-height: 1;
-  margin-bottom: 5px;
-}
-
-.stat-label {
-  font-size: 11.5px;
-  color: var(--text-muted);
-  font-weight: 600;
-  letter-spacing: 0.2px;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   ADMIN CARD
-   ═══════════════════════════════════════════════════════════════ */
-.admin-card {
-  background: var(--surface-card);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-xs);
-  overflow: hidden;
-}
-
-.admin-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 22px 0;
-  gap: 12px;
-}
-
-.admin-card-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.admin-card-sub {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 2px;
-  font-weight: 500;
-}
-
-.admin-card-body {
-  padding: 18px 22px 22px;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   CHARTS
-   ═══════════════════════════════════════════════════════════════ */
-.dash-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 20px;
-  margin-bottom: 20px;
-}
-
-.chart-container {
-  position: relative;
-  height: 220px;
-  width: 100%;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   TOP PACKAGES LEADERBOARD
-   ═══════════════════════════════════════════════════════════════ */
-.leaderboard-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-}
-
-.lb-item {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-.lb-rank {
-  width: 26px; height: 26px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 11px;
-  font-weight: 900;
-  flex-shrink: 0;
-  letter-spacing: 0;
-}
-
-.lb-rank.r1 { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #7c3a00; }
-.lb-rank.r2 { background: linear-gradient(135deg, #94a3b8, #64748b); color: #fff; }
-.lb-rank.r3 { background: linear-gradient(135deg, #cd7c3a, #a05c2c); color: #fff; }
-.lb-rank.rN { background: var(--surface-hover); color: var(--text-muted); }
-
-.lb-info { flex: 1; min-width: 0; }
-
-.lb-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-bottom: 6px;
-}
-
-.lb-bar-wrap {
-  height: 5px;
-  background: var(--surface-hover);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.lb-bar-fill {
-  height: 100%;
-  border-radius: 3px;
-  transition: width 0.7s var(--ease);
-}
-
-.lb-bar-fill.c1 { background: linear-gradient(90deg, var(--cobalt), #818cf8); }
-.lb-bar-fill.c2 { background: linear-gradient(90deg, var(--emerald), #34d399); }
-.lb-bar-fill.c3 { background: linear-gradient(90deg, var(--saffron), #fb923c); }
-.lb-bar-fill.c4 { background: linear-gradient(90deg, var(--violet), #a78bfa); }
-.lb-bar-fill.c5 { background: linear-gradient(90deg, var(--ruby), #fb7185); }
-.lb-bar-fill.c6 { background: linear-gradient(90deg, #0891b2, #06b6d4); }
-
-.lb-count {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--text-secondary);
-  width: 28px;
-  text-align: right;
-  flex-shrink: 0;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   TABLE
-   ═══════════════════════════════════════════════════════════════ */
-.table-wrap { overflow-x: auto; }
-
-.admin-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-.admin-table thead th {
-  padding: 10px 16px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-muted);
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  background: var(--surface-bg);
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-  white-space: nowrap;
-}
-
-.admin-table tbody tr {
-  border-bottom: 1px solid var(--border);
-  transition: background 0.1s;
-}
-
-.admin-table tbody tr:last-child { border-bottom: none; }
-.admin-table tbody tr:hover { background: var(--surface-bg); }
-
-.admin-table td {
-  padding: 12px 16px;
-  color: var(--text-primary);
-  vertical-align: middle;
-}
-
-/* ── Mini user cell ───────────────────────────────────────── */
-.mini-user { display: flex; align-items: center; gap: 10px; }
-
-.mini-avatar {
-  width: 32px; height: 32px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--cobalt), var(--violet));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 12px;
-  font-weight: 800;
-  color: #fff;
-  flex-shrink: 0;
-}
-
-.td-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
-.td-sub  { font-size: 11px; color: var(--text-muted); }
-
-/* ═══════════════════════════════════════════════════════════════
-   BADGES / STATUS PILLS
-   ═══════════════════════════════════════════════════════════════ */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-size: 11.5px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.badge-pending   { background: #fef3c7; color: #92400e; }
-.badge-confirmed { background: #d1fae5; color: #065f46; }
-.badge-cancelled { background: #fee2e2; color: #991b1b; }
-.badge-paid      { background: #d1fae5; color: #065f46; }
-.badge-unpaid    { background: #fef3c7; color: #92400e; }
-.badge-active    { background: var(--cobalt-light); color: var(--cobalt); }
-
-/* ── Action buttons ─────────────────────────────────────────── */
-.btn-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px; height: 30px;
-  border-radius: var(--r-sm);
-  border: none;
-  cursor: pointer;
-  font-size: 15px;
-  text-decoration: none;
-  transition: all 0.15s;
-}
-
-.btn-view   { background: var(--cobalt-light);   color: var(--cobalt); }
-.btn-edit   { background: var(--saffron-light);  color: var(--saffron-dark); }
-.btn-delete { background: var(--ruby-light);     color: var(--ruby); }
-.btn-confirm{ background: var(--emerald-light);  color: var(--emerald); }
-
-.btn-action:hover { filter: brightness(0.88); transform: scale(1.06); }
-
-/* ═══════════════════════════════════════════════════════════════
-   ACTIVITY LIST
-   ═══════════════════════════════════════════════════════════════ */
-.activity-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
-
-.activity-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--border);
-}
-.activity-item:last-child { border-bottom: none; }
-
-.activity-dot {
-  width: 30px; height: 30px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 13px;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-.activity-dot.user    { background: var(--cobalt-light);  color: var(--cobalt); }
-.activity-dot.booking { background: var(--emerald-light); color: var(--emerald); }
-.activity-dot.payment { background: var(--saffron-light); color: var(--saffron-dark); }
-
-.activity-text {
-  font-size: 13px;
-  color: var(--text-primary);
-  line-height: 1.4;
-}
-
-.activity-time {
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-top: 3px;
-  font-weight: 500;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   PROGRESS BARS
-   ═══════════════════════════════════════════════════════════════ */
-.progress-bar {
-  height: 7px;
-  background: var(--surface-hover);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  border-radius: 4px;
-  transition: width 0.8s var(--ease);
-}
-
-.fill-green { background: linear-gradient(90deg, var(--emerald), #34d399); }
-.fill-amber { background: linear-gradient(90deg, var(--saffron), #fcd34d); }
-.fill-blue  { background: linear-gradient(90deg, var(--cobalt), #60a5fa); }
-
-/* ═══════════════════════════════════════════════════════════════
-   ALERTS / FLASH
-   ═══════════════════════════════════════════════════════════════ */
-.admin-alert {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 18px;
-  border-radius: var(--r-sm);
-  font-size: 13.5px;
-  font-weight: 500;
-  margin-bottom: 20px;
-}
-
-.alert-success {
-  background: #d1fae5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
-}
-
-.alert-error {
-  background: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   EMPTY STATE
-   ═══════════════════════════════════════════════════════════════ */
-.empty-state {
-  text-align: center;
-  padding: 48px 24px;
-  color: var(--text-muted);
-}
-
-.empty-state i {
-  font-size: 36px;
-  display: block;
-  margin-bottom: 12px;
-  opacity: 0.5;
-}
-
-.empty-state p {
-  font-size: 14px;
-  font-weight: 500;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   FORMS (generic)
-   ═══════════════════════════════════════════════════════════════ */
-.form-group { margin-bottom: 18px; }
-
-.form-label {
-  display: block;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text-secondary);
-  letter-spacing: 0.3px;
-  margin-bottom: 6px;
-}
-
-.form-input,
-.form-select,
-.form-textarea {
-  width: 100%;
-  background: var(--surface-card);
-  border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  padding: 9px 13px;
-  font-size: 13.5px;
-  font-family: inherit;
-  color: var(--text-primary);
-  transition: border-color 0.15s, box-shadow 0.15s;
-  outline: none;
-  appearance: none;
-}
-
-.form-input:focus,
-.form-select:focus,
-.form-textarea:focus {
-  border-color: var(--cobalt);
-  box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
-}
-
-.form-textarea { resize: vertical; min-height: 100px; }
-
-/* ═══════════════════════════════════════════════════════════════
-   PAGINATION
-   ═══════════════════════════════════════════════════════════════ */
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 20px 0;
-}
-
-.page-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px; height: 34px;
-  border-radius: var(--r-sm);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  color: var(--text-secondary);
-  border: 1px solid transparent;
-  transition: all 0.15s;
-  background: transparent;
-  cursor: pointer;
-}
-
-.page-btn:hover    { background: var(--surface-hover); border-color: var(--border); }
-.page-btn.active   { background: var(--text-primary); color: #fff; border-color: transparent; }
-.page-btn.disabled { opacity: 0.4; pointer-events: none; }
-
-/* ═══════════════════════════════════════════════════════════════
-   MODAL
-   ═══════════════════════════════════════════════════════════════ */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(13,17,23,0.55);
-  backdrop-filter: blur(4px);
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-
-.modal {
-  background: var(--surface-card);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 28px;
-  max-width: 480px;
-  width: 100%;
-  box-shadow: var(--shadow-lg);
-}
-
-.modal-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 8px;
-}
-
-.modal-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: flex-end;
-  margin-top: 24px;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   SCROLLBAR
-   ═══════════════════════════════════════════════════════════════ */
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
-
-/* ═══════════════════════════════════════════════════════════════
-   PRINT
-   ═══════════════════════════════════════════════════════════════ */
-@media print {
-  .admin-sidebar,
-  .admin-topnav,
-  .quick-actions-grid,
-  .btn-primary,
-  .btn-secondary { display: none !important; }
-  .admin-content { padding: 0; }
-  .admin-card { box-shadow: none; border: 1px solid #ddd; }
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   RESPONSIVE
-   ═══════════════════════════════════════════════════════════════ */
-@media (max-width: 1200px) {
-  .stats-grid { grid-template-columns: repeat(3, 1fr); }
-  .dash-grid  { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 960px) {
-  .quick-actions-grid { grid-template-columns: repeat(2, 1fr); }
-  .admin-sidebar { width: 60px; }
-  .sidebar-link span,
-  .sidebar-section-label,
-  .sidebar-logo-text,
-  .sidebar-logo-sub,
-  .sidebar-user-name,
-  .sidebar-user-role,
-  .sidebar-badge { display: none; }
-  .sidebar-link { justify-content: center; padding: 10px; }
-  .sidebar-link i { font-size: 20px; }
-  .sidebar-logo { justify-content: center; }
-}
-
-@media (max-width: 640px) {
-  .admin-content { padding: 18px 16px 36px; }
-  .quick-actions-grid { grid-template-columns: 1fr 1fr; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .today-banner { flex-direction: column; align-items: flex-start; }
-  .revenue-alert { flex-direction: column; align-items: flex-start; }
-  .page-header { flex-direction: column; }
-  .page-header > div:last-child { flex-wrap: wrap; }
-}
-
-@media (max-width: 400px) {
-  .quick-actions-grid { grid-template-columns: 1fr; }
-  .stats-grid { grid-template-columns: 1fr; }
-}
-
-/* ── Reduced motion ─────────────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
+<?php
+require_once __DIR__ . '/../config/config.php';
+requireAdmin();
+
+// Statistics
+$total_bookings  = $pdo->query("SELECT COUNT(*) FROM bookings")->fetchColumn();
+$pending         = $pdo->query("SELECT COUNT(*) FROM bookings WHERE status='pending'")->fetchColumn();
+$confirmed       = $pdo->query("SELECT COUNT(*) FROM bookings WHERE status='confirmed'")->fetchColumn();
+$cancelled       = $pdo->query("SELECT COUNT(*) FROM bookings WHERE status='cancelled'")->fetchColumn();
+$total_customers = $pdo->query("SELECT COUNT(*) FROM users WHERE role='user'")->fetchColumn();
+$total_revenue   = $pdo->query("SELECT COALESCE(SUM(total_price),0) FROM bookings WHERE payment_status='paid'")->fetchColumn();
+$pending_revenue = $pdo->query("SELECT COALESCE(SUM(total_price),0) FROM bookings WHERE status='confirmed' AND payment_status='pending'")->fetchColumn();
+
+// Today's Snapshot
+$today_bookings  = $pdo->query("SELECT COUNT(*) FROM bookings WHERE DATE(created_at)=CURDATE()")->fetchColumn();
+$today_revenue   = $pdo->query("SELECT COALESCE(SUM(total_price),0) FROM bookings WHERE DATE(created_at)=CURDATE() AND payment_status='paid'")->fetchColumn();
+$new_users_today = $pdo->query("SELECT COUNT(*) FROM users WHERE DATE(created_at)=CURDATE() AND role='user'")->fetchColumn();
+
+// Recent Bookings (last 10)
+$recent_bookings = $pdo->query("
+    SELECT b.*, u.name AS user_name, u.email, p.name AS package_name
+    FROM bookings b
+    JOIN users u ON b.user_id = u.id
+    JOIN packages p ON b.package_id = p.id
+    ORDER BY b.created_at DESC LIMIT 10
+")->fetchAll();
+
+// Recent Users (last 6)
+$recent_users = $pdo->query("
+    SELECT *, (SELECT COUNT(*) FROM bookings WHERE user_id=users.id) AS bookings
+    FROM users WHERE role='user' ORDER BY created_at DESC LIMIT 6
+")->fetchAll();
+
+// Monthly Bookings (last 6 months)
+$monthly = $pdo->query("
+    SELECT DATE_FORMAT(created_at, '%b %Y') AS month,
+           MONTH(created_at) AS m, YEAR(created_at) AS y,
+           COUNT(*) AS cnt,
+           COALESCE(SUM(CASE WHEN payment_status='paid' THEN total_price ELSE 0 END),0) AS revenue
+    FROM bookings
+    WHERE created_at >= DATE_SUB(NOW(), INTERVAL 6 MONTH)
+    GROUP BY YEAR(created_at), MONTH(created_at), DATE_FORMAT(created_at, '%b %Y')
+    ORDER BY y ASC, m ASC
+")->fetchAll();
+
+// Top Packages
+$top_packages = $pdo->query("
+    SELECT p.name, COUNT(b.id) AS cnt,
+           COALESCE(SUM(CASE WHEN b.payment_status='paid' THEN b.total_price ELSE 0 END),0) AS revenue
+    FROM packages p
+    LEFT JOIN bookings b ON b.package_id = p.id
+    GROUP BY p.id, p.name ORDER BY cnt DESC LIMIT 6
+")->fetchAll();
+$max_pkg_cnt = !empty($top_packages) ? max(array_column($top_packages, 'cnt')) : 1;
+
+// Flash messages
+$flash_success = $_SESSION['flash_success'] ?? '';
+$flash_error   = $_SESSION['flash_error'] ?? '';
+unset($_SESSION['flash_success'], $_SESSION['flash_error']);
+
+$pageTitle    = 'Dashboard';
+$pageSubtitle = 'Welcome back, ' . explode(' ', $_SESSION['user_name'])[0] . '!';
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — NepalTravels</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="admin-layout">
+
+    <?php include 'partials/sidebar.php'; ?>
+
+    <div class="admin-main">
+        <?php include 'partials/topnav.php'; ?>
+
+        <div class="admin-content">
+
+            <?php if ($flash_success): ?>
+                <div class="admin-alert alert-success">
+                    <i class="ti ti-circle-check"></i><?= htmlspecialchars($flash_success) ?>
+                </div>
+            <?php endif; ?>
+            <?php if ($flash_error): ?>
+                <div class="admin-alert alert-error">
+                    <i class="ti ti-alert-circle"></i><?= htmlspecialchars($flash_error) ?>
+                </div>
+            <?php endif; ?>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-header-left">
+                    <h1>Dashboard Overview</h1>
+                    <p>Monitor bookings, revenue, and platform activity at a glance.</p>
+                </div>
+                <div style="display:flex;gap:10px;">
+                    <button onclick="window.print()" class="btn-secondary"><i class="ti ti-printer"></i> Print Report</button>
+                    <a href="bookings.php" class="btn-secondary"><i class="ti ti-calendar-event"></i> All Bookings</a>
+                    <a href="add_package.php" class="btn-primary"><i class="ti ti-plus"></i> Add Package</a>
+                </div>
+            </div>
+
+            <!-- Live Clock + Today's Snapshot -->
+            <div class="today-banner">
+                <div class="today-clock-side">
+                    <i class="ti ti-clock today-clock-icon"></i>
+                    <div>
+                        <div class="today-date" id="live-date"><?= date('l, F j, Y') ?></div>
+                        <div class="today-time" id="live-clock">--:--:--</div>
+                    </div>
+                </div>
+                <div class="today-chips">
+                    <div class="today-chip">
+                        <div class="today-chip-label">Today's Bookings</div>
+                        <div class="today-chip-val accent"><?= number_format($today_bookings) ?></div>
+                    </div>
+                    <div class="today-chip">
+                        <div class="today-chip-label">Today's Revenue</div>
+                        <div class="today-chip-val"><?= formatPrice($today_revenue) ?></div>
+                    </div>
+                    <div class="today-chip">
+                        <div class="today-chip-label">New Users Today</div>
+                        <div class="today-chip-val accent"><?= number_format($new_users_today) ?></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Action Cards -->
+            <div class="quick-actions-grid">
+                <a href="bookings.php" class="qa-card qa-blue">
+                    <div class="qa-icon"><i class="ti ti-calendar-event"></i></div>
+                    <div>
+                        <div class="qa-label">Manage</div>
+                        <div class="qa-title">Bookings</div>
+                    </div>
+                    <i class="ti ti-arrow-right qa-arrow"></i>
+                </a>
+                <a href="add_package.php" class="qa-card qa-green">
+                    <div class="qa-icon"><i class="ti ti-plus"></i></div>
+                    <div>
+                        <div class="qa-label">Create New</div>
+                        <div class="qa-title">Add Package</div>
+                    </div>
+                    <i class="ti ti-arrow-right qa-arrow"></i>
+                </a>
+                <a href="manage_users.php" class="qa-card qa-purple">
+                    <div class="qa-icon"><i class="ti ti-users"></i></div>
+                    <div>
+                        <div class="qa-label">All Users</div>
+                        <div class="qa-title">Manage Users</div>
+                    </div>
+                    <i class="ti ti-arrow-right qa-arrow"></i>
+                </a>
+                <a href="reports.php" class="qa-card qa-amber">
+                    <div class="qa-icon"><i class="ti ti-chart-bar"></i></div>
+                    <div>
+                        <div class="qa-label">Analytics</div>
+                        <div class="qa-title">View Reports</div>
+                    </div>
+                    <i class="ti ti-arrow-right qa-arrow"></i>
+                </a>
+            </div>
+
+            <!-- Pending Revenue Alert -->
+            <?php if ($pending_revenue > 0): ?>
+                <div class="revenue-alert">
+                    <div class="rev-alert-left">
+                        <div class="rev-alert-icon"><i class="ti ti-alert-triangle"></i></div>
+                        <div>
+                            <div class="rev-alert-title">💰 Pending Revenue Awaiting Collection</div>
+                            <div class="rev-alert-sub">
+                                <?= number_format($pending) ?> confirmed booking<?= $pending != 1 ? 's' : '' ?> with unpaid invoices.
+                                Follow up to collect payment.
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+                        <div class="rev-alert-amount"><?= formatPrice($pending_revenue) ?></div>
+                        <a href="bookings.php?status=confirmed&payment=pending" class="btn-alert-cta">
+                            <i class="ti ti-eye"></i> View Pending
+                        </a>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <!-- Stat Cards -->
+            <div class="stats-grid">
+                <div class="stat-card blue">
+                    <div class="stat-icon"><i class="ti ti-calendar-event"></i></div>
+                    <div class="stat-number"><?= number_format($total_bookings) ?></div>
+                    <div class="stat-label">Total Bookings</div>
+                </div>
+                <div class="stat-card amber">
+                    <div class="stat-icon"><i class="ti ti-clock"></i></div>
+                    <div class="stat-number"><?= number_format($pending) ?></div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-icon"><i class="ti ti-circle-check"></i></div>
+                    <div class="stat-number"><?= number_format($confirmed) ?></div>
+                    <div class="stat-label">Confirmed</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-icon"><i class="ti ti-circle-x"></i></div>
+                    <div class="stat-number"><?= number_format($cancelled) ?></div>
+                    <div class="stat-label">Cancelled</div>
+                </div>
+                <div class="stat-card purple">
+                    <div class="stat-icon"><i class="ti ti-users"></i></div>
+                    <div class="stat-number"><?= number_format($total_customers) ?></div>
+                    <div class="stat-label">Customers</div>
+                </div>
+                <div class="stat-card teal">
+                    <div class="stat-icon"><i class="ti ti-currency-rupee"></i></div>
+                    <div class="stat-number"><?= formatPrice($total_revenue) ?></div>
+                    <div class="stat-label">Revenue (Paid)</div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="dash-grid">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <div>
+                            <div class="admin-card-title">Monthly Bookings</div>
+                            <div class="admin-card-sub">Last 6 months</div>
+                        </div>
+                    </div>
+                    <div class="admin-card-body">
+                        <div class="chart-container">
+                            <canvas id="bookingsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Packages Leaderboard -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <div>
+                            <div class="admin-card-title">🏆 Top Packages</div>
+                            <div class="admin-card-sub">Ranked by booking count</div>
+                        </div>
+                        <a href="manage_packages.php" class="btn-secondary" style="font-size:12px;padding:6px 12px;">Manage →</a>
+                    </div>
+                    <div class="admin-card-body">
+                        <?php if (empty($top_packages)): ?>
+                            <div class="empty-state"><i class="ti ti-inbox"></i><p>No packages yet.</p></div>
+                        <?php else: ?>
+                            <ul class="leaderboard-list">
+                                <?php foreach ($top_packages as $i => $pkg):
+                                    $rankClass = $i === 0 ? 'r1' : ($i === 1 ? 'r2' : ($i === 2 ? 'r3' : 'rN'));
+                                    $barClass  = 'c' . ($i + 1);
+                                    $pct       = $max_pkg_cnt > 0 ? round(($pkg['cnt'] / $max_pkg_cnt) * 100) : 0;
+                                ?>
+                                    <li class="lb-item">
+                                        <div class="lb-rank <?= $rankClass ?>"><?= $i + 1 ?></div>
+                                        <div class="lb-info">
+                                            <div class="lb-name" title="<?= htmlspecialchars($pkg['name']) ?>"><?= htmlspecialchars($pkg['name']) ?></div>
+                                            <div class="lb-bar-wrap">
+                                                <div class="lb-bar-fill <?= $barClass ?>" style="width:<?= $pct ?>%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="lb-count"><?= $pkg['cnt'] ?></div>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue Chart -->
+            <div class="admin-card" style="margin-bottom: 20px;">
+                <div class="admin-card-header">
+                    <div>
+                        <div class="admin-card-title">Monthly Revenue</div>
+                        <div class="admin-card-sub">Paid bookings only — last 6 months</div>
+                    </div>
+                    <a href="reports.php" class="btn-secondary" style="font-size:12px;padding:6px 12px;">Full Report →</a>
+                </div>
+                <div class="admin-card-body">
+                    <div class="chart-container"><canvas id="revenueChart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- Recent Bookings + Activity -->
+            <div class="dash-grid">
+                <!-- Recent Bookings -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <div>
+                            <div class="admin-card-title">Recent Bookings</div>
+                            <div class="admin-card-sub"><?= $total_bookings ?> total</div>
+                        </div>
+                        <a href="bookings.php" class="btn-secondary" style="font-size:12px;padding:6px 12px;">View All</a>
+                    </div>
+                    <div class="table-wrap">
+                        <?php if (empty($recent_bookings)): ?>
+                            <div class="empty-state"><i class="ti ti-inbox"></i><p>No bookings yet.</p></div>
+                        <?php else: ?>
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Package</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                <?php foreach ($recent_bookings as $b): ?>
+                                    <tr>
+                                        <td>
+                                            <div class="mini-user">
+                                                <div class="mini-avatar"><?= strtoupper(substr($b['user_name'],0,1)) ?></div>
+                                                <div>
+                                                    <div class="td-name"><?= htmlspecialchars($b['user_name']) ?></div>
+                                                    <div class="td-sub"><?= date('M j', strtotime($b['created_at'])) ?></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><?= htmlspecialchars($b['package_name']) ?></td>
+                                        <td>
+                                            <span class="badge badge-<?= $b['status'] ?>">
+                                                <?= ucfirst($b['status']) ?>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <a href="view_booking.php?id=<?= $b['id'] ?>" class="btn-action btn-view">
+                                                <i class="ti ti-eye"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        <?php endif; ?>
+                    </div>
+                </div>
+
+                <!-- Recent Users + Revenue Summary -->
+                <div style="display:flex;flex-direction:column;gap:20px;">
+                    <!-- New Users -->
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <div class="admin-card-title">New Customers</div>
+                            <a href="manage_users.php" class="btn-secondary" style="font-size:12px;padding:6px 12px;">View All</a>
+                        </div>
+                        <div class="admin-card-body" style="padding-top:12px;padding-bottom:12px;">
+                            <?php if (empty($recent_users)): ?>
+                                <p style="color:var(--text-muted);font-size:13px;">No users yet.</p>
+                            <?php else: ?>
+                                <ul class="activity-list">
+                                <?php foreach ($recent_users as $u): ?>
+                                    <li class="activity-item">
+                                        <div class="activity-dot user"><i class="ti ti-user"></i></div>
+                                        <div>
+                                            <div class="activity-text"><strong><?= htmlspecialchars($u['name']) ?></strong>
+                                                — <?= $u['bookings'] ?> booking<?= $u['bookings'] != 1 ? 's' : '' ?>
+                                            </div>
+                                            <div class="activity-time"><?= date('M j, Y', strtotime($u['created_at'])) ?></div>
+                                        </div>
+                                    </li>
+                                <?php endforeach; ?>
+                                </ul>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+
+                    <!-- Revenue Summary -->
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <div class="admin-card-title">Revenue Summary</div>
+                        </div>
+                        <div class="admin-card-body">
+                            <div style="display:flex;flex-direction:column;gap:14px;">
+                                <div>
+                                    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+                                        <span style="color:var(--text-secondary)">Collected</span>
+                                        <strong><?= formatPrice($total_revenue) ?></strong>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <?php $pct = $total_revenue + $pending_revenue > 0 ? ($total_revenue / ($total_revenue + $pending_revenue) * 100) : 0; ?>
+                                        <div class="progress-fill fill-green" style="width:<?= round($pct) ?>%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+                                        <span style="color:var(--text-secondary)">Awaiting Payment</span>
+                                        <strong style="color:var(--amber)"><?= formatPrice($pending_revenue) ?></strong>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill fill-amber" style="width:<?= round(100 - $pct) ?>%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /right col -->
+            </div><!-- /dash-grid -->
+
+        </div><!-- /admin-content -->
+    </div><!-- /admin-main -->
+</div><!-- /admin-layout -->
+
+<script>
+    const months   = <?= json_encode(array_column($monthly, 'month')) ?>;
+    const counts   = <?= json_encode(array_map('intval', array_column($monthly, 'cnt'))) ?>;
+    const revenues = <?= json_encode(array_map('floatval', array_column($monthly, 'revenue'))) ?>;
+
+    const defaultFont = { family: 'DM Sans, system-ui, sans-serif', size: 12 };
+    Chart.defaults.font = defaultFont;
+
+    // Monthly Bookings Bar Chart
+    new Chart(document.getElementById('bookingsChart'), {
+        type: 'bar',
+        data: {
+            labels: months,
+            datasets: [{
+                label: 'Bookings',
+                data: counts,
+                backgroundColor: 'rgba(37,99,235,0.15)',
+                borderColor: '#2563eb',
+                borderWidth: 2,
+                borderRadius: 6,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { color: '#e8e5de' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    // Revenue Line Chart
+    new Chart(document.getElementById('revenueChart'), {
+        type: 'line',
+        data: {
+            labels: months,
+            datasets: [{
+                label: 'Revenue',
+                data: revenues,
+                borderColor: '#059669',
+                backgroundColor: 'rgba(5,150,105,0.08)',
+                borderWidth: 2.5,
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: '#059669',
+                pointRadius: 4,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, ticks: { callback: v => 'Rs. '+v.toLocaleString() }, grid: { color: '#e8e5de' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    // Live Clock
+    function updateClock() {
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2,'0');
+        const m = String(now.getMinutes()).padStart(2,'0');
+        const s = String(now.getSeconds()).padStart(2,'0');
+        const el = document.getElementById('live-clock');
+        if (el) el.textContent = `${h}:${m}:${s}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Animated Stat Counters
+    function animateCounters() {
+        const counters = document.querySelectorAll('.stat-number, .today-chip-val');
+        counters.forEach(counter => {
+            let text = counter.innerText;
+            let isCurrency = text.startsWith('$') || text.startsWith('Rs.');
+            let prefix = text.startsWith('$') ? '$' : (text.startsWith('Rs.') ? 'Rs. ' : '');
+            let rawVal = text.replace(/[^0-9.]/g, '');
+            if (!rawVal) return;
+
+            let target = parseFloat(rawVal);
+            let start = 0;
+            let duration = 1500;
+            let startTimestamp = null;
+
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                let current = Math.floor(progress * target);
+
+                if (isCurrency) {
+                    counter.innerText = prefix + current.toLocaleString();
+                } else {
+                    counter.innerText = current.toLocaleString();
+                }
+
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    counter.innerText = text; // ensure final exact text is set
+                }
+            };
+            window.requestAnimationFrame(step);
+        });
+    }
+    document.addEventListener('DOMContentLoaded', animateCounters);
+
+    // Auto-dismiss alerts
+    setTimeout(() => {
+        document.querySelectorAll('.admin-alert').forEach(el => {
+            el.style.transition = 'opacity .4s';
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 400);
+        });
+    }, 4000);
+</script>
+</body>
+</html>

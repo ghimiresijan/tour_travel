@@ -37,99 +37,134 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pkg = array_merge($pkg, compact('name','description','price','duration_days','difficulty','max_altitude','image_url'));
     }
 }
+
+$pageTitle    = 'Edit Package';
+$pageSubtitle = 'Modify trekking package specs, pricing, or duration.';
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Package — NepalTravels</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 </head>
 <body>
+<div class="admin-layout">
 
-<nav class="nb nb-light">
-    <div class="nb-logo">Nepal<span>Travels</span> <span style="font-size:11px;font-weight:600;background:#fee2e2;color:#991b1b;border-radius:5px;padding:2px 8px;margin-left:8px;">Admin</span></div>
-    <ul class="nb-links">
-        <li><a href="admin_dashboard.php">Bookings</a></li>
-        <li><a href="manage_packages.php" style="color:#1a1a1a;font-weight:700;">Packages</a></li>
-        <li><a href="manage_users.php">Users</a></li>
-        <li><a href="../index.php">View site</a></li>
-    </ul>
-    <ul class="nb-links">
-        <li><a href="../auth/logout.php" class="nb-cta"><i class="ti ti-logout"></i> Sign out</a></li>
-    </ul>
-</nav>
+    <?php include 'partials/sidebar.php'; ?>
 
-<div class="dashboard-wrap">
-    <div class="dashboard-inner">
-        <div class="dashboard-header">
-            <h1>Edit package</h1>
-            <p>Update the details for "<?= htmlspecialchars($pkg['name']) ?>"</p>
-        </div>
+    <div class="admin-main">
+        <?php include 'partials/topnav.php'; ?>
 
-        <?php if ($error): ?>
-        <div class="nt-alert nt-alert-error" style="margin-bottom:20px;">
-            <i class="ti ti-alert-circle"></i> <?= htmlspecialchars($error) ?>
-        </div>
-        <?php endif; ?>
-        <?php if ($success): ?>
-        <div class="nt-alert nt-alert-success" style="margin-bottom:20px;">
-            <i class="ti ti-circle-check"></i> <?= htmlspecialchars($success) ?>
-        </div>
-        <?php endif; ?>
+        <div class="admin-content">
 
-        <div class="dashboard-section">
-            <form method="POST" style="max-width:600px;display:flex;flex-direction:column;gap:16px;">
-                <div class="fg">
-                    <label>Package name *</label>
-                    <input type="text" name="name" value="<?= htmlspecialchars($pkg['name']) ?>" required>
+            <?php if ($error): ?>
+                <div class="admin-alert alert-error">
+                    <i class="ti ti-alert-circle"></i> <?= htmlspecialchars($error) ?>
                 </div>
-                <div class="fg">
-                    <label>Description</label>
-                    <textarea name="description" rows="4"
-                              style="width:100%;padding:10px 14px;border:1.5px solid #e5e5e5;border-radius:8px;font-family:inherit;font-size:14px;resize:vertical;"><?= htmlspecialchars($pkg['description'] ?? '') ?></textarea>
+            <?php endif; ?>
+            <?php if ($success): ?>
+                <div class="admin-alert alert-success">
+                    <i class="ti ti-circle-check"></i> <?= htmlspecialchars($success) ?>
+                    <a href="manage_packages.php" style="margin-left:12px; font-weight:700; color: inherit; text-decoration: underline;">View all packages →</a>
                 </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-                    <div class="fg">
-                        <label>Price (NPR) *</label>
-                        <input type="number" name="price" value="<?= $pkg['price'] ?>" min="0" step="0.01" required>
-                    </div>
-                    <div class="fg">
-                        <label>Duration (days) *</label>
-                        <input type="number" name="duration_days" value="<?= $pkg['duration_days'] ?>" min="1" required>
-                    </div>
+            <?php endif; ?>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-header-left">
+                    <h1>Edit Package Specifications</h1>
+                    <p>Updating specifications for: <strong><?= htmlspecialchars($pkg['name']) ?></strong> (Package ID #<?= $id ?>)</p>
                 </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-                    <div class="fg">
-                        <label>Difficulty *</label>
-                        <select name="difficulty" class="status-select" style="padding:10px 14px;font-size:14px;border-radius:8px;width:100%;">
-                            <option value="easy"     <?= $pkg['difficulty']==='easy'     ? 'selected':'' ?>>Easy</option>
-                            <option value="moderate" <?= $pkg['difficulty']==='moderate' ? 'selected':'' ?>>Moderate</option>
-                            <option value="hard"     <?= $pkg['difficulty']==='hard'     ? 'selected':'' ?>>Hard</option>
-                        </select>
-                    </div>
-                    <div class="fg">
-                        <label>Max altitude (m)</label>
-                        <input type="number" name="max_altitude" value="<?= $pkg['max_altitude'] ?? '' ?>" min="0">
-                    </div>
-                </div>
-                <div class="fg">
-                    <label>Image URL</label>
-                    <input type="url" name="image_url" value="<?= htmlspecialchars($pkg['image_url'] ?? '') ?>">
-                </div>
-                <div style="display:flex;gap:10px;margin-top:8px;">
-                    <button type="submit" style="background:#1a1a1a;color:#fff;border:none;border-radius:8px;padding:11px 24px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;">
-                        <i class="ti ti-check"></i> Save changes
-                    </button>
-                    <a href="manage_packages.php" style="display:flex;align-items:center;padding:11px 20px;font-size:14px;color:#aaa;text-decoration:none;">
-                        Cancel
+                <div>
+                    <a href="manage_packages.php" class="btn-secondary">
+                        <i class="ti ti-arrow-left"></i> Back to Catalog
                     </a>
                 </div>
-            </form>
+            </div>
+
+            <!-- Form Card -->
+            <div class="admin-card" style="max-width: 700px;">
+                <div class="admin-card-header">
+                    <div class="admin-card-title">Modify Specifications</div>
+                </div>
+                <div class="admin-card-body">
+                    <form method="POST" style="display:flex; flex-direction:column; gap:20px;">
+                        
+                        <div class="form-group">
+                            <label class="form-label">Package Name *</label>
+                            <input type="text" name="name" class="form-input" placeholder="e.g. Everest Base Camp Trek"
+                                   value="<?= htmlspecialchars($pkg['name']) ?>" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Trek / Destination Description</label>
+                            <textarea name="description" rows="5" class="form-textarea" placeholder="Provide a detailed itinerary or trek details..."><?= htmlspecialchars($pkg['description'] ?? '') ?></textarea>
+                        </div>
+                        
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                            <div class="form-group">
+                                <label class="form-label">Price (NPR) *</label>
+                                <input type="number" name="price" class="form-input" placeholder="e.g. 120000" min="0" step="0.01"
+                                       value="<?= $pkg['price'] ?>" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Duration (days) *</label>
+                                <input type="number" name="duration_days" class="form-input" placeholder="e.g. 14" min="1"
+                                       value="<?= $pkg['duration_days'] ?>" required>
+                            </div>
+                        </div>
+                        
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                            <div class="form-group">
+                                <label class="form-label">Difficulty *</label>
+                                <select name="difficulty" class="form-select" required>
+                                    <option value="easy"     <?= $pkg['difficulty'] === 'easy'     ? 'selected' : '' ?>>Easy</option>
+                                    <option value="moderate" <?= $pkg['difficulty'] === 'moderate' ? 'selected' : '' ?>>Moderate</option>
+                                    <option value="hard"     <?= $pkg['difficulty'] === 'hard'     ? 'selected' : '' ?>>Hard</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Max Altitude (meters)</label>
+                                <input type="number" name="max_altitude" class="form-input" placeholder="e.g. 5364" min="0"
+                                       value="<?= htmlspecialchars($pkg['max_altitude'] ?? '') ?>">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Cover Image URL</label>
+                            <input type="url" name="image_url" class="form-input" placeholder="https://domain.com/image.jpg"
+                                   value="<?= htmlspecialchars($pkg['image_url'] ?? '') ?>">
+                        </div>
+                        
+                        <div style="display:flex; gap:12px; margin-top:8px; justify-content: flex-end;">
+                            <a href="manage_packages.php" class="btn-secondary" style="padding: 10px 20px;">
+                                Cancel
+                            </a>
+                            <button type="submit" class="btn-primary" style="padding: 10px 24px;">
+                                <i class="ti ti-check"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
         </div>
     </div>
 </div>
+<script>
+    // Auto-dismiss alerts
+    setTimeout(() => {
+        document.querySelectorAll('.admin-alert').forEach(el => {
+            el.style.transition = 'opacity .4s';
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 400);
+        });
+    }, 4000);
+</script>
 </body>
 </html>
-
