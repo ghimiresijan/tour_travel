@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title><?= htmlspecialchars($pageTitle) ?> — NepalTravels</title>
+<link rel="stylesheet" href="../assets/css/admin.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+.chart-card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 22px;
+}
+@media (max-width: 900px) {
+    .chart-card-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media print {
+    .admin-sidebar, .admin-topnav, .page-header button, .btn-secondary {
+        display: none !important;
+    }
+    .admin-main {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+    .admin-content {
+        padding: 0 !important;
+    }
+}
+</style>
+</head>
+<body>
+<div class="admin-layout">
+
+<?php include 'partials/sidebar.php'; ?>
+
+<div class="admin-main">
+<?php include 'partials/topnav.php'; ?>
+
+<div class="admin-content">
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="page-header-left">
+        <h1><?= htmlspecialchars($pageTitle) ?></h1>
+        <p><?= htmlspecialchars($pageSubtitle) ?></p>
+    </div>
+    <div style="display:flex;gap:10px;">
+        <button onclick="window.print()" class="btn-primary"><i class="ti ti-printer"></i> Print Report</button>
+    </div>
+</div>
+
+<!-- Stats Summary -->
+<div class="stats-grid">
+    <div class="stat-card blue">
+        <div class="stat-icon"><i class="ti ti-calendar-event"></i></div>
+        <div class="stat-number"><?= number_format($total_bookings) ?></div>
+        <div class="stat-label">Total Bookings</div>
+    </div>
+    <div class="stat-card green">
+        <div class="stat-icon"><i class="ti ti-currency-rupee"></i></div>
+        <div class="stat-number"><?= formatPrice($total_revenue) ?></div>
+        <div class="stat-label">Total Revenue Collected</div>
+    </div>
+    <div class="stat-card amber">
+        <div class="stat-icon"><i class="ti ti-clock"></i></div>
+        <div class="stat-number"><?= formatPrice($pending_revenue) ?></div>
+        <div class="stat-label">Awaiting Payment</div>
+    </div>
+    <div class="stat-card purple">
+        <div class="stat-icon"><i class="ti ti-users"></i></div>
+        <div class="stat-number"><?= number_format($total_travelers) ?></div>
+        <div class="stat-label">Total Confirmed Travelers</div>
+    </div>
+</div>
+
+<!-- Charts Grid -->
+<div class="chart-card-grid">
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <div class="admin-card-title">6-Month Booking Frequency</div>
+        </div>
+        <div class="admin-card-body">
+            <div class="chart-container">
+                <canvas id="bookingsChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <div class="admin-card-title">6-Month Revenue Analytics</div>
+        </div>
+        <div class="admin-card-body">
+            <div class="chart-container">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Package performance table -->
+<div class="admin-card">
+    <div class="admin-card-header">
+        <div>
+            <div class="admin-card-title">Destination Performance Leaderboard</div>
+            <div class="admin-card-sub">Ranked by revenue collected and traveler count</div>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Package Name</th>
+                    <th>Bookings</th>
+                    <th>Travelers Count</th>
+                    <th>Revenue Collected</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($packages as $pkg): ?>
+                <tr>
+                    <td style="font-weight:600;color:#111827;"><?= htmlspecialchars($pkg['name']) ?></td>
+                    <td><?= number_format($pkg['booking_count']) ?></td>
+                    <td><?= number_format($pkg['total_travelers']) ?></td>
+                    <td style="font-weight:700;color:#111827;"><?= formatPrice($pkg['total_revenue']) ?></td>
+                </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+const months   = <?= json_encode(array_column($monthly, 'month')) ?>;
+const counts   = <?= json_encode(array_map('intval', array_column($monthly, 'cnt'))) ?>;
+const revenues = <?= json_encode(array_map('floatval', array_column($monthly, 'revenue'))) ?>;
+
+Chart.defaults.font = { family: 'Inter, system-ui, sans-serif', size: 12 };
+
+// Bookings Chart
+new Chart(document.getElementById('bookingsChart'), {
+    type: 'bar',
+    data: {
+        labels: months,
+        datasets: [{
+            label: 'Bookings',
+            data: counts,
+            backgroundColor: 'rgba(59, 130, 246, 0.15)',
+            borderColor: '#3b82f6',
+            borderWidth: 2,
+            borderRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1 } }
+        }
+    }
+});
+
+// Revenue Chart
+new Chart(document.getElementById('revenueChart'), {
+    type: 'line',
+    data: {
+        labels: months,
+        datasets: [{
+            label: 'Revenue (Rs.)',
+            data: revenues,
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16, 185, 129, 0.08)',
+            borderWidth: 2.5,
+            tension: 0.35,
+            fill: true,
+            pointBackgroundColor: '#10b981',
+            pointRadius: 4
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { beginAtZero: true, ticks: { callback: v => 'Rs. ' + v.toLocaleString() } }
+        }
+    }
+});
+</script>
+</body>
+</html>
