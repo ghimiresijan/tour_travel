@@ -81,7 +81,7 @@ function requireLogin() {
 
 function requireAdmin() {
     if (!isset($_SESSION['user_id'])) {
-        header("Location: ../auth/login.php");
+        header("Location: ../admin/login.php");
         exit();
     }
     if ($_SESSION['role'] !== 'admin') {

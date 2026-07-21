@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../config/config.php';
 
+$role = $_SESSION['role'] ?? 'user';
 $_SESSION = [];
 
 if (ini_get("session.use_cookies")) {
@@ -12,6 +13,11 @@ if (ini_get("session.use_cookies")) {
 }
 
 session_destroy();
-header("Location: ../auth/login.php");
+
+if ($role === 'admin') {
+    header("Location: ../admin/login.php");
+} else {
+    header("Location: ../auth/login.php");
+}
 exit();
 

@@ -21,16 +21,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $row = $stmt->fetch();
 
     if ($row && password_verify($password, $row['password'])) {
-        $_SESSION['user_id']   = $row['id'];
-        $_SESSION['user_name'] = $row['name'];
-        $_SESSION['role']      = $row['role'];
-
         if ($row['role'] === 'admin') {
-            header("Location: ../admin/admin_dashboard.php");
+            $error = 'Administrators must log in via the admin portal.';
         } else {
-            header("Location: ../user/dashboard.php");
+            $_SESSION['user_id']   = $row['id'];
+            $_SESSION['user_name'] = $row['name'];
+            $_SESSION['role']      = $row['role'];
+
+            $redirect = $_GET['redirect'] ?? '';
+            if ($redirect === 'booking') {
+                header("Location: ../index.php#packages");
+            } else {
+                header("Location: ../user/dashboard.php");
+            }
+            exit();
         }
-        exit();
     } else {
         $error = ($row) ? 'Wrong password!' : 'Email not found!';
     }
@@ -82,7 +87,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
     <div class="demo-info">
       <strong>🔑 Demo Credentials:</strong>
-      Admin: admin@nepal.com / admin123<br>
       User: user@nepal.com / user123
     </div>
     <form method="POST">
