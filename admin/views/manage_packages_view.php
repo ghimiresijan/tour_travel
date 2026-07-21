@@ -97,7 +97,7 @@
                                             <a href="edit_package.php?id=<?= $pkg['id'] ?>" class="btn-action btn-edit" title="Edit Package">
                                                 <i class="ti ti-edit"></i>
                                             </a>
-                                            <a href="manage_packages.php?delete=<?= $pkg['id'] ?>"
+                                            <a href="manage_packages.php?delete=<?= $pkg['id'] ?>&token=<?= $_SESSION['csrf_token'] ?>"
                                                onclick="return confirm('Are you sure you want to delete this trekking package? This action is permanent.')"
                                                class="btn-action btn-delete" title="Delete Package">
                                                 <i class="ti ti-trash"></i>

@@ -48,7 +48,8 @@
                     <div class="admin-card-title">Package Specifications</div>
                 </div>
                 <div class="admin-card-body">
-                    <form method="POST" style="display:flex; flex-direction:column; gap:20px;">
+                    <form method="POST" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:20px;">
+                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
                         
                         <div class="form-group">
                             <label class="form-label">Package Name *</label>
@@ -94,9 +95,8 @@
                         </div>
                         
                         <div class="form-group">
-                            <label class="form-label">Cover Image URL</label>
-                            <input type="url" name="image_url" class="form-input" placeholder="https://domain.com/image.jpg"
-                                   value="<?= htmlspecialchars($_POST['image_url'] ?? '') ?>">
+                            <label class="form-label">Cover Image</label>
+                            <input type="file" name="image" class="form-input" accept="image/jpeg, image/png, image/webp">
                         </div>
                         
                         <div style="display:flex; gap:12px; margin-top:8px; justify-content: flex-end;">

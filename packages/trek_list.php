@@ -6,7 +6,11 @@ $manager = new PackageFrontManager($pdo);
 
 $difficulty = $_GET['difficulty'] ?? '';
 $sort       = $_GET['sort'] ?? 'popular';
+$page       = max(1, (int)($_GET['page'] ?? 1));
+$limit      = 6;
 
-$packages = $manager->getPackages($difficulty, $sort);
+$result = $manager->getPackages($difficulty, $sort, $page, $limit);
+$packages = $result['packages'];
+$totalPages = $result['totalPages'];
 
 include __DIR__ . '/views/trek_list_view.php';

@@ -6,76 +6,7 @@
 <title><?= htmlspecialchars($pageTitle) ?> — NepalTravels</title>
 <link rel="stylesheet" href="../assets/css/admin.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
-<style>
-.filters-bar {
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
-    padding: 16px 20px;
-    margin-bottom: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-}
-.filters-form {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-.filter-select, .search-input {
-    padding: 8px 12px;
-    border: 1.5px solid #e5e7eb;
-    border-radius: 8px;
-    font-size: 13px;
-    font-family: inherit;
-    outline: none;
-    background: #fff;
-}
-.filter-select:focus, .search-input:focus {
-    border-color: #3b82f6;
-}
-.search-input {
-    width: 240px;
-}
-.btn-filter-submit {
-    background: #1a1a1a;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 16px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
-}
-.btn-filter-submit:hover {
-    background: #333;
-}
-.badge-interactive {
-    border: none;
-    background: transparent;
-    padding: 0;
-    font-family: inherit;
-    cursor: pointer;
-}
-.update-select {
-    border: 1px solid #e5e7eb;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 6px;
-    background: #fff;
-    cursor: pointer;
-    outline: none;
-}
-.update-select:focus {
-    border-color: #3b82f6;
-}
-</style>
+
 </head>
 <body>
 <div class="admin-layout">

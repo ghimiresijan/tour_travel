@@ -6,7 +6,11 @@ require_once __DIR__ . '/includes/UserManager.php';
 $manager = new UserManager($pdo);
 
 if (isset($_GET['delete'])) {
-    $manager->deleteUser((int)$_GET['delete'], $_SESSION['user_id']);
+    if (!verifyCsrfToken($_GET['token'] ?? '')) {
+        $_SESSION['flash_error'] = 'Invalid CSRF token for deletion.';
+    } else {
+        $manager->deleteUser((int)$_GET['delete'], $_SESSION['user_id']);
+    }
     header("Location: manage_users.php");
     exit();
 }

@@ -6,7 +6,12 @@ require_once __DIR__ . '/includes/PackageManager.php';
 $manager = new PackageManager($pdo);
 
 if (isset($_GET['delete'])) {
-    $manager->deletePackage((int)$_GET['delete']);
+    if (!verifyCsrfToken($_GET['token'] ?? '')) {
+        $_SESSION['flash_error'] = 'Invalid CSRF token for deletion.';
+    } else {
+        $manager->deletePackage((int)$_GET['delete']);
+        $_SESSION['flash_success'] = 'Package deleted successfully.';
+    }
     header("Location: manage_packages.php");
     exit();
 }

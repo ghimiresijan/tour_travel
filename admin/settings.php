@@ -10,9 +10,13 @@ $error   = '';
 $success = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $result = $manager->handlePost($_POST, $user_id);
-    $error = $result['error'];
-    $success = $result['success'];
+    if (!verifyCsrfToken($_POST['csrf_token'] ?? '')) {
+        $error = 'Invalid CSRF token. Please refresh and try again.';
+    } else {
+        $result = $manager->handlePost($_POST, $user_id);
+        $error = $result['error'];
+        $success = $result['success'];
+    }
 }
 
 $u = $manager->getUser($user_id);

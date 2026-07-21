@@ -9,11 +9,15 @@ $error   = '';
 $success = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $result = $manager->addPackage($_POST);
-    $error = $result['error'];
-    $success = $result['success'];
-    if ($success) {
-        $_POST = []; // Clear inputs after successful insert
+    if (!verifyCsrfToken($_POST['csrf_token'] ?? '')) {
+        $error = 'Invalid CSRF token. Please refresh and try again.';
+    } else {
+        $result = $manager->addPackage($_POST, $_FILES ?? []);
+        $error = $result['error'];
+        $success = $result['success'];
+        if ($success) {
+            $_POST = []; // Clear inputs after successful insert
+        }
     }
 }
 

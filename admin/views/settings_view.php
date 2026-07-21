@@ -40,6 +40,7 @@
         <div class="admin-card-body">
             <form method="POST" style="display:flex;flex-direction:column;gap:16px;">
                 <input type="hidden" name="action" value="update_profile">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
                 
                 <div class="form-group">
                     <label class="form-label">Administrator Name *</label>
@@ -69,6 +70,7 @@
         <div class="admin-card-body">
             <form method="POST" style="display:flex;flex-direction:column;gap:16px;">
                 <input type="hidden" name="action" value="update_password">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
                 
                 <div class="form-group">
                     <label class="form-label">Current Password *</label>

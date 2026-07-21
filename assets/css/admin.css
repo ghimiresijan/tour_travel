@@ -1268,4 +1268,331 @@ body {
   flex-shrink: 0;
 }
 .topnav-user-name { font-size: 12.5px; font-weight: 600; color: var(--text-primary); }
-.sidebar-user-info { flex: 1; min-width: 0; }
+.sidebar-user-info { flex: 1; min-width: 0; }
+/* Extracted from admin/view_booking.php */
+.details-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 22px;
+}
+.card-section {
+    border-bottom: 1px solid #f3f4f6;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+.card-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+.section-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #111827;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+.info-label {
+    color: #6b7280;
+    font-weight: 500;
+}
+.info-val {
+    color: #111827;
+    font-weight: 600;
+}
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 13px;
+}
+.invoice-table th {
+    text-align: left;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border-bottom: 1.5px solid #e2e8f0;
+    color: #6b7280;
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 700;
+}
+.invoice-table td {
+    padding: 12px;
+    border-bottom: 1px solid #f1f5f9;
+}
+.invoice-table tr.total-row td {
+    border-top: 1.5px solid #e2e8f0;
+    font-weight: 800;
+    font-size: 15px;
+    color: #111827;
+}
+.btn-save-notes {
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 8px;
+}
+.btn-save-notes:hover {
+    background: #333;
+}
+@media (max-width: 900px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media print {
+    .admin-sidebar, .admin-topnav, .page-header div, .btn-save-notes, form {
+        display: none !important;
+    }
+    .admin-main {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+    .admin-content {
+        padding: 0 !important;
+    }
+    .details-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .admin-card {
+        box-shadow: none !important;
+        border: none !important;
+    }
+}
+
+/* Extracted from admin/views/bookings_view.php */
+.filters-bar {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.filters-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.filter-select, .search-input {
+    padding: 8px 12px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    background: #fff;
+}
+.filter-select:focus, .search-input:focus {
+    border-color: #3b82f6;
+}
+.search-input {
+    width: 240px;
+}
+.btn-filter-submit {
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+.btn-filter-submit:hover {
+    background: #333;
+}
+.badge-interactive {
+    border: none;
+    background: transparent;
+    padding: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+.update-select {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    background: #fff;
+    cursor: pointer;
+    outline: none;
+}
+.update-select:focus {
+    border-color: #3b82f6;
+}
+
+/* Extracted from admin/views/login_view.php */
+body {
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+.admin-login-wrapper {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+.login-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+}
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.login-header h2 {
+    margin: 0 0 10px 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+.login-header p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 14px;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+.form-input {
+    width: 100%;
+    padding: 12px 14px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #f8fafc;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s;
+    box-sizing: border-box;
+}
+.form-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 10px;
+}
+.btn-login:hover {
+    background: #2563eb;
+}
+.alert-error {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.demo-info {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    color: #fcd34d;
+    margin-bottom: 20px;
+}
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 24px;
+    color: #64748b;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.back-link:hover {
+    color: #94a3b8;
+}
+
+/* Extracted from admin/views/reports_view.php */
+.chart-card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 22px;
+}
+@media (max-width: 900px) {
+    .chart-card-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media print {
+    .admin-sidebar, .admin-topnav, .page-header button, .btn-secondary {
+        display: none !important;
+    }
+    .admin-main {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+    .admin-content {
+        padding: 0 !important;
+    }
+}
+
+/* Extracted from admin/views/payments_view.php */
+.update-select {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    background: #fff;
+    cursor: pointer;
+    outline: none;
+}

@@ -86,7 +86,7 @@
                                     <td style="color: var(--text-secondary);"><?= date('M j, Y', strtotime($u['created_at'])) ?></td>
                                     <td>
                                         <?php if ($u['role'] !== 'admin'): ?>
-                                            <a href="manage_users.php?delete=<?= $u['id'] ?>"
+                                            <a href="manage_users.php?delete=<?= $u['id'] ?>&token=<?= $_SESSION['csrf_token'] ?>"
                                                onclick="return confirm('Are you sure you want to delete this customer account and all associated bookings? This action is permanent.')"
                                                class="btn-action btn-delete" title="Delete User">
                                                 <i class="ti ti-trash"></i>

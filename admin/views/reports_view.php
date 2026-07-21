@@ -6,31 +6,7 @@
 <link rel="stylesheet" href="../assets/css/admin.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-<style>
-.chart-card-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-    margin-bottom: 22px;
-}
-@media (max-width: 900px) {
-    .chart-card-grid {
-        grid-template-columns: 1fr;
-    }
-}
-@media print {
-    .admin-sidebar, .admin-topnav, .page-header button, .btn-secondary {
-        display: none !important;
-    }
-    .admin-main {
-        margin-left: 0 !important;
-        padding: 0 !important;
-    }
-    .admin-content {
-        padding: 0 !important;
-    }
-}
-</style>
+
 </head>
 <body>
 <div class="admin-layout">

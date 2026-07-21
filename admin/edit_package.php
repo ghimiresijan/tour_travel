@@ -15,11 +15,15 @@ $error   = '';
 $success = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $result = $manager->updatePackage($id, $_POST);
-    $error = $result['error'];
-    $success = $result['success'];
-    if ($success) {
-        $pkg = array_merge($pkg, $result['pkg_data']);
+    if (!verifyCsrfToken($_POST['csrf_token'] ?? '')) {
+        $error = 'Invalid CSRF token. Please refresh and try again.';
+    } else {
+        $result = $manager->updatePackage($id, $_POST, $_FILES ?? []);
+        $error = $result['error'];
+        $success = $result['success'];
+        if ($success) {
+            $pkg = array_merge($pkg, $result['pkg_data']);
+        }
     }
 }
 

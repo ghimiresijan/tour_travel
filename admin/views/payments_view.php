@@ -5,18 +5,7 @@
 <title><?= htmlspecialchars($pageTitle) ?> — NepalTravels</title>
 <link rel="stylesheet" href="../assets/css/admin.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
-<style>
-.update-select {
-    border: 1px solid #e5e7eb;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 6px;
-    background: #fff;
-    cursor: pointer;
-    outline: none;
-}
-</style>
+
 </head>
 <body>
 <div class="admin-layout">

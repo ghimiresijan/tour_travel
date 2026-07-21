@@ -68,7 +68,7 @@
     <div class="packages-page-grid">
         <?php foreach ($packages as $pkg): ?>
         <div class="pkg-card">
-            <div class="pkg-img" style="background-image:url('<?= htmlspecialchars($pkg['image_url'] ?? 'https://images.unsplash.com/photo-1533130061792-64b345e4a833?w=600&auto=format&fit=crop&q=70') ?>');">
+            <div class="pkg-img" style="background-image:url('<?= getImageUrl($pkg['image_url'] ?? '') ?>');">
                 <span class="pkg-diff <?= $pkg['difficulty'] ?>"><?= ucfirst($pkg['difficulty']) ?></span>
             </div>
             <div class="pkg-body">
@@ -100,6 +100,21 @@
         </div>
         <?php endforeach; ?>
     </div>
+
+    <?php if ($totalPages > 1): ?>
+    <div style="display:flex; justify-content:center; gap:8px; margin-top:32px;">
+        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+            <a href="?page=<?= $i ?>&difficulty=<?= urlencode($difficulty) ?>&sort=<?= urlencode($sort) ?>" 
+               style="padding:8px 16px; border-radius:8px; font-weight:600; text-decoration:none; 
+                      background:<?= $i === $page ? 'var(--brand)' : '#fff' ?>; 
+                      color:<?= $i === $page ? '#fff' : 'var(--text-muted)' ?>; 
+                      border:1px solid <?= $i === $page ? 'var(--brand)' : 'var(--border)' ?>;">
+                <?= $i ?>
+            </a>
+        <?php endfor; ?>
+    </div>
+    <?php endif; ?>
+    
     <?php endif; ?>
 </div>
 

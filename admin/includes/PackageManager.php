@@ -21,7 +21,28 @@ class PackageManager {
         }
     }
 
-    public function addPackage(array $post): array {
+    private function handleFileUpload(array $files): ?string {
+        if (!isset($files['image']) || $files['image']['error'] !== UPLOAD_ERR_OK) {
+            return null;
+        }
+        $tmpName = $files['image']['tmp_name'];
+        $name = basename($files['image']['name']);
+        $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+        if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp'])) {
+            return null;
+        }
+        $newName = uniqid('pkg_', true) . '.' . $ext;
+        $uploadDir = __DIR__ . '/../../';
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0755, true);
+        }
+        if (move_uploaded_file($tmpName, $uploadDir . $newName)) {
+            return $newName;
+        }
+        return null;
+    }
+
+    public function addPackage(array $post, array $files = []): array {
         $result = ['error' => '', 'success' => ''];
         
         $name         = trim($post['name'] ?? '');
@@ -30,7 +51,7 @@ class PackageManager {
         $duration     = (int)($post['duration_days'] ?? 0);
         $difficulty   = $post['difficulty'] ?? '';
         $max_altitude = !empty($post['max_altitude']) ? (int)$post['max_altitude'] : null;
-        $image_url    = trim($post['image_url'] ?? '');
+        $image_url    = $this->handleFileUpload($files) ?? '';
 
         $allowed_diff = ['easy', 'moderate', 'hard'];
 
@@ -54,7 +75,7 @@ class PackageManager {
         return $pkg ?: null;
     }
 
-    public function updatePackage(int $id, array $post): array {
+    public function updatePackage(int $id, array $post, array $files = []): array {
         $result = ['error' => '', 'success' => '', 'pkg_data' => []];
         
         $name         = trim($post['name'] ?? '');
@@ -63,19 +84,32 @@ class PackageManager {
         $duration_days = (int)($post['duration_days'] ?? 0);
         $difficulty   = $post['difficulty'] ?? '';
         $max_altitude = !empty($post['max_altitude']) ? (int)$post['max_altitude'] : null;
-        $image_url    = trim($post['image_url'] ?? '');
+        $new_image = $this->handleFileUpload($files);
 
         $allowed_diff = ['easy', 'moderate', 'hard'];
 
         if (!$name || !$price || !$duration_days || !in_array($difficulty, $allowed_diff)) {
             $result['error'] = 'Please fill in all required fields correctly.';
         } else {
-            $stmt = $this->pdo->prepare("
-                UPDATE packages
-                SET name=?, description=?, price=?, duration_days=?, difficulty=?, max_altitude=?, image_url=?
-                WHERE id=?
-            ");
-            $stmt->execute([$name, $description, $price, $duration_days, $difficulty, $max_altitude, $image_url, $id]);
+            if ($new_image) {
+                $stmt = $this->pdo->prepare("
+                    UPDATE packages
+                    SET name=?, description=?, price=?, duration_days=?, difficulty=?, max_altitude=?, image_url=?
+                    WHERE id=?
+                ");
+                $stmt->execute([$name, $description, $price, $duration_days, $difficulty, $max_altitude, $new_image, $id]);
+                $image_url = $new_image;
+            } else {
+                $stmt = $this->pdo->prepare("
+                    UPDATE packages
+                    SET name=?, description=?, price=?, duration_days=?, difficulty=?, max_altitude=?
+                    WHERE id=?
+                ");
+                $stmt->execute([$name, $description, $price, $duration_days, $difficulty, $max_altitude, $id]);
+                // Keep existing image_url logic
+                $existing = $this->getPackage($id);
+                $image_url = $existing['image_url'] ?? '';
+            }
             $result['success'] = 'Package updated successfully!';
             $result['pkg_data'] = compact('name','description','price','duration_days','difficulty','max_altitude','image_url');
         }
