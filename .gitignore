@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+*.log
+.manus-logs/
+visual-checks/

@@ -1,0 +1,10 @@
+# NepalTravels production web-server protections.
+Options -Indexes
+
+<FilesMatch "^(\.env|\.env\..*|composer\.(json|lock)|composer\.phar|README\.md|.*\.log)$">
+    Require all denied
+</FilesMatch>
+
+# Keep development utilities and test fixtures out of the public web root.
+RewriteEngine On
+RewriteRule ^(?:tests|scripts|vendor)(?:/|$) - [F,L,NC]

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><?= htmlspecialchars($pageTitle) ?> — NepalTravels</title>
+<link rel="stylesheet" href="../assets/css/admin.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+</head>
+<body>
+<div class="admin-layout">
+
+<?php include 'partials/sidebar.php'; ?>
+
+<div class="admin-main">
+<?php include 'partials/topnav.php'; ?>
+
+<div class="admin-content">
+
+<?php if ($flash_success): ?>
+<div class="admin-alert alert-success"><i class="ti ti-circle-check"></i><?= htmlspecialchars($flash_success) ?></div>
+<?php endif; ?>
+<?php if ($flash_error): ?>
+<div class="admin-alert alert-error"><i class="ti ti-alert-circle"></i><?= htmlspecialchars($flash_error) ?></div>
+<?php endif; ?>
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="page-header-left">
+        <h1><?= htmlspecialchars($pageTitle) ?></h1>
+        <p><?= htmlspecialchars($pageSubtitle) ?></p>
+    </div>
+    <div>
+        <a href="admin_dashboard.php" class="btn-secondary"><i class="ti ti-layout-dashboard"></i> Back to Dashboard</a>
+    </div>
+</div>
+
+<!-- Filters Bar -->
+<div class="filters-bar">
+    <form method="GET" class="filters-form">
+        <input type="text" name="search" placeholder="Search customer or package..." value="<?= htmlspecialchars($search ?? '') ?>" class="search-input">
+        
+        <select name="status" class="filter-select">
+            <option value="">All Statuses</option>
+            <option value="pending" <?= ($status_filter ?? '') === 'pending' ? 'selected' : '' ?>>Pending</option>
+            <option value="confirmed" <?= ($status_filter ?? '') === 'confirmed' ? 'selected' : '' ?>>Confirmed</option>
+            <option value="cancelled" <?= ($status_filter ?? '') === 'cancelled' ? 'selected' : '' ?>>Cancelled</option>
+        </select>
+        
+        <select name="payment" class="filter-select">
+            <option value="">All Payments</option>
+            <option value="pending" <?= ($payment_filter ?? '') === 'pending' ? 'selected' : '' ?>>Pending</option>
+            <option value="paid" <?= ($payment_filter ?? '') === 'paid' ? 'selected' : '' ?>>Paid</option>
+            <option value="failed" <?= ($payment_filter ?? '') === 'failed' ? 'selected' : '' ?>>Failed</option>
+        </select>
+        
+        <button type="submit" class="btn-filter-submit"><i class="ti ti-filter"></i> Apply Filters</button>
+        <?php if (!empty($search) || !empty($status_filter) || !empty($payment_filter)): ?>
+        <a href="bookings.php" style="font-size:13px;color:#aaa;text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-left:4px;">
+            <i class="ti ti-x"></i> Clear
+        </a>
+        <?php endif; ?>
+    </form>
+    <div style="font-size:13px;color:#6b7280;font-weight:500;">
+        Showing <?= count($bookings) ?> booking<?= count($bookings) !== 1 ? 's' : '' ?>
+    </div>
+</div>
+
+<!-- Bookings Table -->
+<div class="admin-card">
+    <div class="table-wrap">
+        <?php if (empty($bookings)): ?>
+        <div class="empty-state" style="padding:48px 24px;text-align:center;">
+            <i class="ti ti-calendar-off" style="font-size:42px;color:#cbd5e1;display:block;margin-bottom:12px;"></i>
+            <p style="color:#6b7280;font-size:14px;">No bookings found matching the filters.</p>
+        </div>
+        <?php else: ?>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>#ID</th>
+                    <th>Customer</th>
+                    <th>Package / Duration</th>
+                    <th>Travel Date / Pax</th>
+                    <th>Trip Status</th>
+                    <th>Payment Status</th>
+                    <th>Total Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($bookings as $b): ?>
+                <tr>
+                    <td style="color:#bbb;font-size:11px;font-family:monospace;">#<?= $b['id'] ?></td>
+                    <td>
+                        <div class="mini-user">
+                            <div class="mini-avatar"><?= strtoupper(substr($b['user_name'], 0, 1)) ?></div>
+                            <div>
+                                <div class="td-name"><?= htmlspecialchars($b['user_name']) ?></div>
+                                <div class="td-sub"><?= htmlspecialchars($b['user_email']) ?></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div style="font-weight:600;color:#111827;"><?= htmlspecialchars($b['package_name']) ?></div>
+                        <div style="font-size:11px;color:#6b7280;"><?= $b['duration_days'] ?> days</div>
+                    </td>
+                    <td>
+                        <div style="font-weight:500;"><?= date('M j, Y', strtotime($b['travel_date'])) ?></div>
+                        <div style="font-size:11px;color:#888;"><?= $b['travelers'] ?> traveler<?= $b['travelers'] > 1 ? 's' : '' ?></div>
+                    </td>
+                    <td>
+                        <form method="POST" style="display:inline-block;">
+                            <input type="hidden" name="action" value="update_status">
+                            <input type="hidden" name="booking_id" value="<?= $b['id'] ?>">
+                            <select name="status" onchange="this.form.submit()" class="update-select" style="color:<?= $b['status'] === 'confirmed' ? '#047857' : ($b['status'] === 'cancelled' ? '#b91c1c' : '#b45309') ?>;">
+                                <option value="pending" <?= $b['status'] === 'pending' ? 'selected' : '' ?>>⏳ Pending</option>
+                                <option value="confirmed" <?= $b['status'] === 'confirmed' ? 'selected' : '' ?>>✅ Confirmed</option>
+                                <option value="cancelled" <?= $b['status'] === 'cancelled' ? 'selected' : '' ?>>❌ Cancelled</option>
+                            </select>
+                        </form>
+                    </td>
+                    <td>
+                        <form method="POST" style="display:inline-block;">
+                            <input type="hidden" name="action" value="update_payment">
+                            <input type="hidden" name="booking_id" value="<?= $b['id'] ?>">
+                            <select name="payment_status" onchange="this.form.submit()" class="update-select" style="color:<?= $b['payment_status'] === 'paid' ? '#047857' : ($b['payment_status'] === 'failed' ? '#b91c1c' : '#b45309') ?>;">
+                                <option value="pending" <?= $b['payment_status'] === 'pending' ? 'selected' : '' ?>>⏳ Pending</option>
+                                <option value="paid" <?= $b['payment_status'] === 'paid' ? 'selected' : '' ?>>✅ Paid</option>
+                                <option value="failed" <?= $b['payment_status'] === 'failed' ? 'selected' : '' ?>>❌ Failed</option>
+                            </select>
+                        </form>
+                    </td>
+                    <td style="font-weight:700;font-size:14px;color:#111827;"><?= formatPrice($b['total_price']) ?></td>
+                    <td>
+                        <div style="display:flex;gap:6px;">
+                            <a href="view_booking.php?id=<?= $b['id'] ?>" class="btn-action btn-view" title="View Booking Details">
+                                <i class="ti ti-eye"></i>
+                            </a>
+                            <a href="bookings.php?delete=<?= $b['id'] ?>" onclick="return confirm('Delete this booking #<?= $b['id'] ?>?')" class="btn-action btn-delete" title="Delete Booking" style="background:#fee2e2;color:#ef4444;">
+                                <i class="ti ti-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+        <?php endif; ?>
+    </div>
+</div>
+
+</div>
+</div>
+</div>
+<script>
+// Auto-dismiss alerts
+setTimeout(() => {
+    document.querySelectorAll('.admin-alert').forEach(el => {
+        el.style.transition = 'opacity .4s';
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 400);
+    });
+}, 4000);
+</script>
+</body>
+</html>
